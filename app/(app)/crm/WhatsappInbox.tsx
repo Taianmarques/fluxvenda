@@ -496,6 +496,7 @@ export function WhatsappInbox({
   const nearBottomRef = useRef(true);
   const lastScrolledConversationRef = useRef<string | null>(null);
   const sseListDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const statusFilterRef = useRef(statusFilter);
   const t = THEMES[theme];
 
   useEffect(() => {
@@ -534,9 +535,14 @@ export function WhatsappInbox({
     if (isPoll && listInFlightRef.current) return; // rede lenta: não acumula requisições
     listInFlightRef.current = true;
     try {
-      const res = await fetch(`/api/agentes/${agentId}/conversas`);
+      // Sem "todos", a API só manda finalizadas dos últimos 30 dias — histórico completo só
+      // quando a aba Finalizados está aberta.
+      const query = statusFilterRef.current === "finalizados" ? "?finalizados=todos" : "";
+      const res = await fetch(`/api/agentes/${agentId}/conversas${query}`);
       if (!res.ok) return;
       const data = await res.json();
+      // Trocou de aba durante o fetch: essa resposta é do recorte errado, descarta
+      if ((statusFilterRef.current === "finalizados" ? "?finalizados=todos" : "") !== query) return;
       if (data.conversations) {
         const next = data.conversations.map((c: any) => ({
           id: c.id, contactName: c.contactName, contactNumber: c.contactNumber,
@@ -797,6 +803,13 @@ export function WhatsappInbox({
       if (data.scheduledMessages) setScheduledMessages(data.scheduledMessages);
     } catch {}
   }
+
+  useEffect(() => {
+    if (statusFilterRef.current === statusFilter) return;
+    statusFilterRef.current = statusFilter;
+    refreshList();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [statusFilter]);
 
   useEffect(() => {
     // Polling pausa com a aba/app em segundo plano e atualiza na hora ao voltar

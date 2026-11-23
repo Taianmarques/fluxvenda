@@ -7,7 +7,11 @@ import { Prisma } from "@/app/generated/prisma/client";
 import { normalizePhoneBR } from "@/lib/phone";
 import { z } from "zod";
 
-export async function GET(_req: Request, { params }: { params: Promise<{ agentId: string }> }) {
+// Finalizada antiga é quase 90% da base e só interessa na aba Finalizados — fora dela, a lista
+// (recarregada a cada 5s por cada atendente) leva só as abertas + finalizadas recentes.
+const FINALIZADAS_RECENTES_DIAS = 30;
+
+export async function GET(req: Request, { params }: { params: Promise<{ agentId: string }> }) {
   const { userId } = await auth();
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
@@ -21,6 +25,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ agentId
   // deles. Sem atendente padrão configurado, mantém o comportamento antigo (fila visível a todos).
   const unassignedVisible = isManager || !config.iaLeadAttendantId || config.iaLeadAttendantId === userId;
 
+  const todasFinalizadas = new URL(req.url).searchParams.get("finalizados") === "todos";
+  const corteFinalizadas = new Date(Date.now() - FINALIZADAS_RECENTES_DIAS * 24 * 60 * 60 * 1000);
+
   const conversations = await prisma.conversation.findMany({
     where: {
       agentConfigId: config.id,
@@ -28,6 +35,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ agentId
       // aparecer na caixa de entrada como se fosse um atendimento em aberto (ver page.tsx)
       messages: { some: {} },
       isSandbox: false, // conversa de teste do simulador nunca aparece na caixa real
+      ...(!todasFinalizadas && {
+        AND: [{ OR: [{ status: { not: "FINALIZADO" as const } }, { updatedAt: { gte: corteFinalizadas } }] }],
+      }),
       // Gestor vê tudo. Atendente: conversa normal (não-grupo) — dele, ou (se for o atendente
       // padrão do online, ou não houver um configurado) ainda não atribuída em aberto; conversa
       // encerrada sem dono não fica visível pra equipe inteira pra sempre, só pro gestor. Grupo —
