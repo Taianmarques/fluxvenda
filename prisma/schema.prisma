@@ -1585,6 +1585,8 @@ model Opportunity {
   lostAt    DateTime? // quando foi marcada como perdida
 
   tasks OpportunityTask[]
+
+  @@index([conversationId])
 }
 
 // Tarefa/checklist de uma oportunidade — ex: "ligar até sexta", "enviar proposta"
@@ -1664,6 +1666,7 @@ model Message {
   deletedAt DateTime?
 
   @@index([conversationId, waMessageId])
+  @@index([conversationId, createdAt])
 }
 
 // ─── Controle de consumo de tokens de IA ─────────────────────────────────────

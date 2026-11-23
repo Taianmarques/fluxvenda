@@ -48,7 +48,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ agentId
     },
     orderBy: { updatedAt: "desc" },
     include: {
-      messages: { where: { role: { not: "note" } }, orderBy: { createdAt: "desc" }, take: 1 },
       // Só oportunidade GANHA não aparece nem no card da lista nem nos filtros (ver
       // WhatsappInbox.tsx, sempre filtra por "!wonAt") — de-perdida continua contando como
       // aberta de propósito. Excluir ganha aqui evita carregar, pra sempre, todo histórico de
@@ -61,6 +60,25 @@ export async function GET(_req: Request, { params }: { params: Promise<{ agentId
   // Contador exato de mensagens do cliente ainda não lidas — uma query só (evita N+1),
   // já que cada conversa tem seu próprio "lastReadAt" de corte.
   const ids = conversations.map(c => c.id);
+
+  // Última mensagem de cada conversa numa query só, com LIMIT 1 por conversa via índice.
+  // Não usar include { messages: { take: 1 } }: com vários pais o Prisma busca TODAS as
+  // mensagens de todas as conversas e corta em memória — com ~130 mil mensagens isso levava
+  // ~7s por chamada, e essa lista é recarregada a cada 5s por cada atendente.
+  const lastRows = ids.length > 0 ? await prisma.$queryRaw<{ conversationId: string; id: string; role: string; content: string; mediaType: string | null; createdAt: Date }[]>(Prisma.sql`
+    SELECT c.id AS "conversationId", lm.id, lm.role, lm.content, lm."mediaType", lm."createdAt"
+    FROM unnest(ARRAY[${Prisma.join(ids)}]::text[]) AS c(id)
+    CROSS JOIN LATERAL (
+      SELECT m.id, m.role, m.content, m."mediaType", m."createdAt"
+      FROM "Message" m
+      WHERE m."conversationId" = c.id AND m.role <> 'note'
+      ORDER BY m."createdAt" DESC
+      LIMIT 1
+    ) lm
+  `) : [];
+  const lastMap = new Map(lastRows.map(({ conversationId, ...m }) => [conversationId, m]));
+  const withLast = conversations.map(c => ({ ...c, messages: lastMap.has(c.id) ? [lastMap.get(c.id)!] : [] }));
+
   const unreadRows = ids.length > 0 ? await prisma.$queryRaw<{ conversationId: string; count: bigint }[]>(Prisma.sql`
     SELECT m."conversationId" as "conversationId", COUNT(*) as count
     FROM "Message" m
@@ -76,7 +94,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ agentId
   // updatedAt — que é tocado por qualquer mudança (marcar como lida, trocar status,
   // atribuir atendente...) e jogava conversa pro topo sem mensagem nova. Fixadas vêm
   // sempre primeiro, mantendo a mesma ordenação por tempo dentro de cada grupo.
-  conversations.sort((a, b) => {
+  withLast.sort((a, b) => {
     if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
     const ta = a.messages[0]?.createdAt.getTime() ?? a.updatedAt.getTime();
     const tb = b.messages[0]?.createdAt.getTime() ?? b.updatedAt.getTime();
@@ -84,7 +102,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ agentId
   });
 
   return NextResponse.json({
-    conversations: conversations.map(c => ({ ...c, unreadCount: unreadMap.get(c.id) ?? 0 })),
+    conversations: withLast.map(c => ({ ...c, unreadCount: unreadMap.get(c.id) ?? 0 })),
   });
 }
 
