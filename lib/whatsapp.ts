@@ -35,7 +35,10 @@ async function sendText(url: string, token: string, phone: string, text: string,
       token,
     },
     body: JSON.stringify({ number, text, ...(replyId && { replyid: replyId }) }),
-    signal: AbortSignal.timeout(UAZAPI_TIMEOUT_MS),
+    // Envio espera a entrega no WhatsApp, não só a UazAPI responder — com a UazAPI lenta, 6s
+    // abortava envios que ainda chegavam no cliente: CRM mostrava erro, atendente reenviava e o
+    // cliente recebia duplicado. Mesmo limite do envio de mídia.
+    signal: AbortSignal.timeout(UAZAPI_MEDIA_TIMEOUT_MS),
   });
 
   if (!res.ok) {
