@@ -17,10 +17,10 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Venda Escondida · Recupere vendas que você já deu como perdidas",
+  title: "Venda Escondida · Tem dinheiro parado no seu WhatsApp",
   description: "Método R3: transforme orçamentos esquecidos, clientes que sumiram e negociações abandonadas em novas vendas pelo WhatsApp, sem gastar mais com anúncios.",
   openGraph: {
-    title: "Aumente seu faturamento recuperando vendas que você já deu como perdidas",
+    title: "Tem dinheiro parado no seu WhatsApp",
     description: "Um plano de 7 dias que mostra quem abordar, o que mandar e como conduzir cada negociação pelo WhatsApp.",
   },
 };

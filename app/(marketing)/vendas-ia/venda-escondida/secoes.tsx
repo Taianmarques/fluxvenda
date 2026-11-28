@@ -81,8 +81,8 @@ export function HeroSection({ checkout }: { checkout: string }) {
         <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,.88fr)] lg:gap-x-14 lg:gap-y-8">
           <div className="min-w-0">
             <Etiqueta escuro>Método de recuperação de vendas pelo WhatsApp</Etiqueta>
-            <h1 className={`${fonteTitulo} mt-5 text-balance text-[2.1rem] leading-[1.06] tracking-[-0.03em] text-white min-[380px]:text-[2.35rem] sm:text-5xl lg:text-[3.6rem]`}>
-              Aumente seu faturamento recuperando <span className="text-[#4ADE80]">vendas que você já deu como perdidas.</span>
+            <h1 className={`${fonteTitulo} mt-5 text-balance text-[2.6rem] leading-[1.02] tracking-[-0.035em] text-white min-[380px]:text-[2.9rem] sm:text-6xl lg:text-[4.5rem]`}>
+              Tem <span className="text-[#4ADE80]">dinheiro parado</span> no seu WhatsApp.
             </h1>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#D1D5DB] sm:text-lg">
               Descubra como transformar orçamentos esquecidos, clientes que sumiram e negociações abandonadas em novas oportunidades de faturamento, <strong className="font-semibold text-white">sem gastar mais dinheiro com anúncios.</strong>
