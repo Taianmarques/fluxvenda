@@ -57,9 +57,9 @@ export function BotaoCTA({ href, texto, local, grande = false, className = "" }:
   );
 }
 
-function Microcopy({ itens, escuro = false }: { itens: string[]; escuro?: boolean }) {
+function Microcopy({ itens, escuro = false, centro = false }: { itens: string[]; escuro?: boolean; centro?: boolean }) {
   return (
-    <ul className={`flex flex-wrap gap-x-4 gap-y-1.5 text-sm ${escuro ? "text-[#D1D5DB]" : "text-[#4B5563]"}`}>
+    <ul className={`flex flex-wrap gap-x-4 gap-y-1.5 text-sm ${centro ? "justify-center lg:justify-start" : ""} ${escuro ? "text-[#D1D5DB]" : "text-[#4B5563]"}`}>
       {itens.map(t => <li key={t} className="flex items-center gap-1.5 whitespace-nowrap"><Check size={14} strokeWidth={3} aria-hidden className={escuro ? "text-[#4ADE80]" : "text-[#15803D]"} />{t}</li>)}
     </ul>
   );
@@ -71,38 +71,56 @@ function SeloIlustrativo({ escuro = false }: { escuro?: boolean }) {
 
 // ── 01 · Hero ────────────────────────────────────────────────────────────────────────────────
 
-export function HeroSection({ checkout, preTitulo, titulo, visual }: { checkout: string; preTitulo?: string; titulo?: ReactNode; visual?: ReactNode }) {
+// Com `beneficios`, o topo fica no formato "celular primeiro": centralizado no celular, cartões de
+// benefício com check no lugar do parágrafo e o botão antes do visual (cabe na primeira tela).
+export function HeroSection({ checkout, preTitulo, titulo, visual, beneficios }: { checkout: string; preTitulo?: string; titulo?: ReactNode; visual?: ReactNode; beneficios?: string[] }) {
+  const compacto = !!beneficios?.length;
   return (
     <section id="topo" className="relative overflow-hidden bg-[#0D1511] text-white">
       <div aria-hidden className="pointer-events-none absolute right-[-10rem] top-[-12rem] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(closest-side,rgba(74,222,128,.10),transparent)]" />
-      <Container className="relative pt-6 pb-16 sm:pb-20 md:pb-24">
-        <p className={`${fonteTitulo} text-base tracking-tight text-white`}>Venda <span className="text-[#4ADE80]">Escondida</span></p>
+      <Container className={`relative ${compacto ? "pt-4 pb-12 sm:pt-6 sm:pb-20 md:pb-24" : "pt-6 pb-16 sm:pb-20 md:pb-24"}`}>
+        <p className={`${fonteTitulo} text-base tracking-tight text-white ${compacto ? "text-center lg:text-left" : ""}`}>Venda <span className="text-[#4ADE80]">Escondida</span></p>
 
-        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,.88fr)] lg:gap-x-14 lg:gap-y-8">
-          <div className="min-w-0">
-            {preTitulo ? <p className="text-xl font-semibold leading-snug text-[#4ADE80] sm:text-2xl">{preTitulo}</p> : <Etiqueta escuro>Método de recuperação de vendas pelo WhatsApp</Etiqueta>}
-            <h1 className={`${fonteTitulo} mt-5 text-balance tracking-[-0.035em] text-white ${titulo ? "text-[2.3rem] leading-[1.05] min-[380px]:text-[2.55rem] sm:text-[3.4rem] lg:text-[4rem]" : "text-[2.6rem] leading-[1.02] min-[380px]:text-[2.9rem] sm:text-6xl lg:text-[4.5rem]"}`}>
+        <div className={`grid grid-cols-[minmax(0,1fr)] sm:mt-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,.88fr)] lg:gap-x-14 lg:gap-y-8 ${compacto ? "mt-4 gap-6" : "mt-10 gap-10"}`}>
+          <div className={`min-w-0 ${compacto ? "text-center lg:text-left" : ""}`}>
+            {preTitulo
+              ? <p className={`font-semibold leading-snug text-[#4ADE80] ${compacto ? "text-base sm:text-2xl" : "text-xl sm:text-2xl"}`}>{preTitulo}</p>
+              : <Etiqueta escuro>Método de recuperação de vendas pelo WhatsApp</Etiqueta>}
+            <h1 className={`${fonteTitulo} text-balance tracking-[-0.035em] text-white ${compacto ? "mt-3 sm:mt-5" : "mt-5"} ${titulo ? (compacto ? "text-[2.05rem] leading-[1.06] min-[380px]:text-[2.3rem] sm:text-[3.4rem] lg:text-[4rem]" : "text-[2.3rem] leading-[1.05] min-[380px]:text-[2.55rem] sm:text-[3.4rem] lg:text-[4rem]") : "text-[2.6rem] leading-[1.02] min-[380px]:text-[2.9rem] sm:text-6xl lg:text-[4.5rem]"}`}>
               {titulo ?? <>Tem <span className="text-[#4ADE80]">dinheiro parado</span> no seu WhatsApp.</>}
             </h1>
-            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#D1D5DB] sm:text-lg">
-              Descubra como transformar orçamentos esquecidos, clientes que sumiram e negociações abandonadas em novas oportunidades de faturamento, <strong className="font-semibold text-white">sem gastar mais dinheiro com anúncios.</strong>
-            </p>
-            <p className="mt-5 max-w-xl border-l-2 border-[#4ADE80] pl-4 text-base leading-relaxed text-white">
-              Um plano de ação de 7 dias que mostra quem abordar, o que mandar e como conduzir cada negociação.
-            </p>
+            {compacto ? (
+              <ul className="mx-auto mt-5 max-w-xl space-y-2 text-left sm:mt-6 sm:space-y-2.5 lg:mx-0">
+                {beneficios!.map(b => (
+                  <li key={b} className="flex items-center gap-3 rounded-xl border border-[#4ADE80]/35 bg-white/[.04] px-3.5 py-2.5 sm:py-3">
+                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#4ADE80] text-[#0D1511]"><Check size={15} strokeWidth={3.5} aria-hidden /></span>
+                    <span className="text-[15px] leading-snug text-white sm:text-base">{b}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <>
+                <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#D1D5DB] sm:text-lg">
+                  Descubra como transformar orçamentos esquecidos, clientes que sumiram e negociações abandonadas em novas oportunidades de faturamento, <strong className="font-semibold text-white">sem gastar mais dinheiro com anúncios.</strong>
+                </p>
+                <p className="mt-5 max-w-xl border-l-2 border-[#4ADE80] pl-4 text-base leading-relaxed text-white">
+                  Um plano de ação de 7 dias que mostra quem abordar, o que mandar e como conduzir cada negociação.
+                </p>
+              </>
+            )}
           </div>
 
-          {/* Motion: vendas paradas no WhatsApp sendo recuperadas (no celular fica entre o texto e o botão) */}
-          <div className="relative mx-auto w-full max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+          {/* Visual (motion ou fluxograma). Sem `beneficios`, no celular fica entre o texto e o botão; com, depois do botão */}
+          <div className={`relative mx-auto w-full max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center ${compacto ? "order-3 mt-3 lg:order-none lg:mt-0" : ""}`}>
             {visual ?? <>
               <MotionConversas />
               <p className="mt-5 text-center"><SeloIlustrativo escuro /></p>
             </>}
           </div>
 
-          <div className="flex flex-col items-start gap-3 lg:col-start-1 lg:row-start-2">
+          <div className={`flex flex-col gap-3 lg:col-start-1 lg:row-start-2 ${compacto ? "order-2 items-center lg:order-none lg:items-start" : "items-start"}`}>
             <BotaoCTA href={checkout} local="hero" texto="QUERO RECUPERAR MINHAS VENDAS" grande className="w-full sm:w-auto" />
-            <Microcopy escuro itens={["Acesso imediato", "Pagamento único", "Garantia de 7 dias", "Serve para qualquer segmento"]} />
+            <Microcopy escuro centro={compacto} itens={["Acesso imediato", "Pagamento único", "Garantia de 7 dias", "Serve para qualquer segmento"]} />
           </div>
         </div>
       </Container>

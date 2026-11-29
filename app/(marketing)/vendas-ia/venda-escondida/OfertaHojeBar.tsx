@@ -11,8 +11,8 @@ export function OfertaHojeBar({ precoDe, preco, href }: { precoDe: string; preco
       data-ve-cta="barra-topo"
       className="sticky top-0 z-50 block bg-[#15803D] text-white hover:bg-[#166534] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
     >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-4 py-2 text-center text-[13px] leading-snug sm:text-sm">
-        <span className="font-semibold uppercase tracking-[0.08em]">A oferta expira hoje</span>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 px-3 py-2 text-center text-[13px] leading-snug sm:text-sm">
+        <span className="font-semibold uppercase tracking-[0.08em]"><span className="mr-0.5 sm:hidden">Só hoje:</span><span className="hidden sm:inline">A oferta expira hoje</span></span>
         <span>
           de <s className="text-[#DCFCE7]">{precoDe}</s> por <strong className="font-extrabold">{preco}</strong>
         </span>

@@ -68,6 +68,11 @@ export default async function DinheiroParadoLanding() {
           checkout={checkout}
           preTitulo="Mandou orçamento e o cliente sumiu?"
           visual={<FluxoOportunidade />}
+          beneficios={[
+            "Saiba exatamente quem abordar primeiro",
+            "70 mensagens prontas que não parecem cobrança",
+            "Plano de 7 dias, sem gastar mais com anúncios",
+          ]}
           titulo={<>Recupere vendas esquecidas no WhatsApp <span className="text-[#4ADE80]">em 3 passos simples.</span></>}
         />
         <NumerosFaixa />
