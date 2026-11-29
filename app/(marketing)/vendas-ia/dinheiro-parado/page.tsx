@@ -13,7 +13,6 @@ import {
   BonusSection, EscolhasSection, FAQ_EXTRAS, MenosQueSection, NumerosFaixa, OQueESection, OQueMudouSection, PerguntaSimSection,
   PorQueBaratoSection,
 } from "./secoes-novas";
-import { FluxoOportunidade } from "./FluxoOportunidade";
 
 // 2ª landing do Venda Escondida (versão para teste A/B da /vendas-ia/venda-escondida): mesma base,
 // com pergunta de dor no topo, faixa de números, "o que mudou", "o que é", bônus numerados,
@@ -67,7 +66,7 @@ export default async function DinheiroParadoLanding() {
         <HeroSection
           checkout={checkout}
           preTitulo="Mandou orçamento e o cliente sumiu?"
-          visual={<FluxoOportunidade />}
+          visual={null}
           beneficios={[
             "Saiba exatamente quem abordar primeiro",
             "70 mensagens prontas que não parecem cobrança",

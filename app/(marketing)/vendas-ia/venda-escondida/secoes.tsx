@@ -75,13 +75,14 @@ function SeloIlustrativo({ escuro = false }: { escuro?: boolean }) {
 // benefício com check no lugar do parágrafo e o botão antes do visual (cabe na primeira tela).
 export function HeroSection({ checkout, preTitulo, titulo, visual, beneficios }: { checkout: string; preTitulo?: string; titulo?: ReactNode; visual?: ReactNode; beneficios?: string[] }) {
   const compacto = !!beneficios?.length;
+  const semVisual = visual === null; // null = topo só com texto (sem motion nem imagem)
   return (
     <section id="topo" className="relative overflow-hidden bg-[#0D1511] text-white">
       <div aria-hidden className="pointer-events-none absolute right-[-10rem] top-[-12rem] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(closest-side,rgba(74,222,128,.10),transparent)]" />
       <Container className={`relative ${compacto ? "pt-4 pb-12 sm:pt-6 sm:pb-20 md:pb-24" : "pt-6 pb-16 sm:pb-20 md:pb-24"}`}>
         <p className={`${fonteTitulo} text-base tracking-tight text-white ${compacto ? "text-center lg:text-left" : ""}`}>Venda <span className="text-[#4ADE80]">Escondida</span></p>
 
-        <div className={`grid grid-cols-[minmax(0,1fr)] sm:mt-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,.88fr)] lg:gap-x-14 lg:gap-y-8 ${compacto ? "mt-4 gap-6" : "mt-10 gap-10"}`}>
+        <div className={`grid grid-cols-[minmax(0,1fr)] sm:mt-14 lg:gap-x-14 lg:gap-y-8 ${semVisual ? "lg:max-w-3xl" : "lg:grid-cols-[minmax(0,1.12fr)_minmax(0,.88fr)]"} ${compacto ? "mt-4 gap-6" : "mt-10 gap-10"}`}>
           <div className={`min-w-0 ${compacto ? "text-center lg:text-left" : ""}`}>
             {preTitulo
               ? <p className={`font-semibold leading-snug text-[#4ADE80] ${compacto ? "text-base sm:text-2xl" : "text-xl sm:text-2xl"}`}>{preTitulo}</p>
@@ -110,13 +111,13 @@ export function HeroSection({ checkout, preTitulo, titulo, visual, beneficios }:
             )}
           </div>
 
-          {/* Visual (motion ou fluxograma). Sem `beneficios`, no celular fica entre o texto e o botão; com, depois do botão */}
-          <div className={`relative mx-auto w-full max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center ${compacto ? "order-3 mt-3 lg:order-none lg:mt-0" : ""}`}>
+          {/* Visual (motion ou imagem; visual={null} = sem visual). Sem `beneficios`, no celular fica entre o texto e o botão; com, depois do botão */}
+          {!semVisual && <div className={`relative mx-auto w-full max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center ${compacto ? "order-3 mt-3 lg:order-none lg:mt-0" : ""}`}>
             {visual ?? <>
               <MotionConversas />
               <p className="mt-5 text-center"><SeloIlustrativo escuro /></p>
             </>}
-          </div>
+          </div>}
 
           <div className={`flex flex-col gap-3 lg:col-start-1 lg:row-start-2 ${compacto ? "order-2 items-center lg:order-none lg:items-start" : "items-start"}`}>
             <BotaoCTA href={checkout} local="hero" texto="QUERO RECUPERAR MINHAS VENDAS" grande className="w-full sm:w-auto" />
