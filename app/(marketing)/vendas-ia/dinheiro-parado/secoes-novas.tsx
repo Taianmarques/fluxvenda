@@ -1,4 +1,4 @@
-import { Check, Coffee, ListChecks, LockOpen, Megaphone, MessageSquareText, Pizza, Repeat, Search, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Check, Coffee, ListChecks, LockOpen, Megaphone, MessageCircle, MessageSquareText, Pizza, Repeat, Search, ShieldCheck, X } from "lucide-react";
 import { FolhaDoc, Planilha } from "../venda-escondida/Mockups";
 import { BotaoCTA, Container, Etiqueta, Secao, Titulo, Verde, fonteTitulo } from "../venda-escondida/secoes";
 
@@ -62,16 +62,15 @@ export function OQueMudouSection() {
   );
 }
 
-// Plano de 7 dias (fundo escuro): uma missão por dia, com a ferramenta usada em cada uma (só itens
-// que estão nos entregáveis ou nos bônus da página)
+// Plano de 7 dias (fundo escuro): uma missão por dia, com a ferramenta usada em cada uma
 const DIAS: { titulo: string; texto: string; ferramenta: string; Icone: typeof Check }[] = [
-  { titulo: "Encontre suas vendas esquecidas", texto: "Abra seu WhatsApp e identifique quem tem potencial de compra.", ferramenta: "Planilha Mapa do Dinheiro Escondido", Icone: Search },
-  { titulo: "Recupere orçamentos", texto: "Envie mensagens prontas para quem recebeu orçamento e não respondeu.", ferramenta: "70 mensagens prontas", Icone: MessageSquareText },
-  { titulo: "Reative clientes que sumiram", texto: "Retome conversas com quem demonstrou interesse e desapareceu.", ferramenta: "10 prompts de IA", Icone: Sparkles },
-  { titulo: "Destrave negociações", texto: "Aborde clientes que disseram que iriam pensar ou comprar depois.", ferramenta: "Arsenal de Objeções", Icone: LockOpen },
-  { titulo: "Venda novamente para clientes antigos", texto: "Envie abordagens estratégicas para estimular novas compras.", ferramenta: "5 campanhas de recuperação", Icone: Repeat },
-  { titulo: "Contorne as objeções", texto: "Saiba o que responder quando o cliente apresentar uma dificuldade.", ferramenta: "30 respostas para objeções", Icone: ShieldCheck },
-  { titulo: "Avance para o fechamento", texto: "Retome as negociações abertas e acompanhe seus resultados.", ferramenta: "Checklist de execução de sete dias", Icone: ListChecks },
+  { titulo: "Encontre suas vendas esquecidas", texto: "Abra seu WhatsApp e identifique quem tem potencial de compra.", ferramenta: "Mapa de oportunidades", Icone: Search },
+  { titulo: "Recupere orçamentos", texto: "Envie mensagens prontas para quem recebeu orçamento e não respondeu.", ferramenta: "Mensagens de recuperação", Icone: MessageSquareText },
+  { titulo: "Reative clientes que sumiram", texto: "Retome conversas com quem demonstrou interesse e desapareceu.", ferramenta: "Scripts de reativação", Icone: MessageCircle },
+  { titulo: "Destrave negociações", texto: "Aborde clientes que disseram que iriam pensar ou comprar depois.", ferramenta: "Scripts de negociação", Icone: LockOpen },
+  { titulo: "Venda novamente para clientes antigos", texto: "Envie abordagens estratégicas para estimular novas compras.", ferramenta: "Campanhas de recompra", Icone: Repeat },
+  { titulo: "Contorne as objeções", texto: "Saiba o que responder quando o cliente apresentar uma dificuldade.", ferramenta: "30 respostas prontas", Icone: ShieldCheck },
+  { titulo: "Avance para o fechamento", texto: "Retome as negociações abertas e acompanhe seus resultados.", ferramenta: "Checklist de follow-up", Icone: ListChecks },
 ];
 
 export function Plano7DiasSection({ checkout }: { checkout: string }) {
