@@ -65,7 +65,7 @@ export default async function ProdutoPage({ params, searchParams }: { params: Pr
         modulos={modulos}
         concluidasIniciais={concluidas}
         aulaInicial={typeof sp.aula === "string" ? sp.aula : null}
-        atalhos={slug === "venda-escondida" ? [{ titulo: "Biblioteca de Mensagens R3", descricao: "70 mensagens prontas em 6 situações: escolha, personalize e envie pelo WhatsApp.", href: `/biblioteca/${slug}/mensagens` }] : []}
+        atalhos={slug === "venda-escondida" ? [{ titulo: "Biblioteca de Mensagens R3", descricao: "70 mensagens prontas em 6 situações: escolha, personalize e envie pelo WhatsApp.", href: `/biblioteca/${slug}/mensagens` }, { titulo: "Arsenal R3", descricao: "120 respostas prontas para 6 objeções, em 4 estilos de conversa.", href: `/biblioteca/${slug}/objecoes` }] : []}
       />
     );
   }

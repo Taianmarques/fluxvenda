@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { copiarTexto, useFavoritos } from "@/lib/venda-escondida/ui";
 import Link from "next/link";
 import {
   ArrowLeft, BadgeDollarSign, CalendarClock, Check, Copy, FileText, Hourglass, MessageCircle, Repeat, Search, Star,
@@ -21,42 +22,6 @@ const ICONES: Record<Categoria["icone"], typeof Check> = {
 };
 const CAT = Object.fromEntries(CATEGORIAS.map(c => [c.id, c])) as Record<CategoriaId, Categoria>;
 const titulo = "font-[family-name:var(--f-display,inherit)]";
-
-function useFavoritos(userId: string) {
-  const chave = `ve-mensagens-favoritas:${userId}`;
-  const [favs, setFavs] = useState<Set<string>>(new Set());
-  useEffect(() => {
-    const t = setTimeout(() => { try {
-      const salvo = JSON.parse(localStorage.getItem(chave) ?? "[]");
-      if (Array.isArray(salvo)) setFavs(new Set(salvo.filter((x): x is string => typeof x === "string")));
-    } catch { /* sem armazenamento: favoritos só nesta visita */ } }, 0);
-    return () => clearTimeout(t);
-  }, [chave]);
-  const alternar = (id: string) => setFavs(atual => {
-    const novo = new Set(atual);
-    if (novo.has(id)) novo.delete(id); else novo.add(id);
-    try { localStorage.setItem(chave, JSON.stringify([...novo])); } catch { /* idem */ }
-    return novo;
-  });
-  return { favs, alternar };
-}
-
-async function copiarTexto(texto: string) {
-  try {
-    await navigator.clipboard.writeText(texto);
-    return true;
-  } catch {
-    const t = document.createElement("textarea");
-    t.value = texto;
-    t.style.position = "fixed";
-    t.style.opacity = "0";
-    document.body.appendChild(t);
-    t.select();
-    const ok = document.execCommand("copy");
-    t.remove();
-    return ok;
-  }
-}
 
 // Texto com as variáveis [assim] destacadas
 function TextoComVariaveis({ texto }: { texto: string }) {
@@ -83,7 +48,7 @@ export function BibliotecaMensagens({ userId, produtoSlug, produtoNome, categori
   const [dia, setDia] = useState<number | null>(diaInicial);
   const [personalizando, setPersonalizando] = useState<Mensagem | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
-  const { favs, alternar } = useFavoritos(userId);
+  const { favs, alternar } = useFavoritos(`ve-mensagens-favoritas:${userId}`);
   const listaRef = useRef<HTMLDivElement>(null);
 
   // Categoria e dia na URL (link direto a partir da Operação R3)
@@ -166,7 +131,7 @@ export function BibliotecaMensagens({ userId, produtoSlug, produtoNome, categori
             <p className="text-sm text-[#14532D]">
               <strong className="font-semibold">Operação R3 · Dia {String(dia).padStart(2, "0")}:</strong>{" "}
               {dia === 6
-                ? "hoje o foco é o Arsenal de Objeções, no módulo de objeções do produto."
+                ? <>hoje o foco é responder objeções no <Link href={`/biblioteca/${produtoSlug}/objecoes?dia=6`} className="font-semibold underline underline-offset-2">Arsenal R3</Link>.</>
                 : `mensagens para ${(categoriasDoDia ?? []).map(c => CAT[c].titulo.toLowerCase()).join(", ")}.`}
             </p>
             <button onClick={() => setDia(null)} className="flex-shrink-0 text-sm font-medium text-[#15803D] underline-offset-2 hover:underline">Ver todas</button>
@@ -380,12 +345,13 @@ function PainelPersonalizar({ mensagem, favorita, onFavoritar, onCopiar, onFecha
                 {foneInvalido ? "Confira o número: DDD + telefone, ou o código do país + número." : "Sem DDI, consideramos Brasil (+55). Sem telefone, você escolhe o contato no WhatsApp."}
               </span>
             </label>
-            <label className="block">
-              <span className="flex items-center justify-between text-sm font-semibold">
-                Mensagem
+            <div>
+              <div className="flex items-center justify-between text-sm font-semibold">
+                <label htmlFor="mensagem-texto">Mensagem</label>
                 {editado !== null && <button type="button" onClick={() => setEditado(null)} className="text-xs font-medium text-[#15803D] hover:underline">Voltar ao texto original</button>}
-              </span>
+              </div>
               <textarea
+                id="mensagem-texto"
                 value={texto}
                 onChange={e => setEditado(e.target.value)}
                 rows={6}
@@ -393,7 +359,7 @@ function PainelPersonalizar({ mensagem, favorita, onFavoritar, onCopiar, onFecha
                 className="mt-1 w-full rounded-lg border border-[#D1D5DB] bg-[#FFFFFF] p-3 text-[15px] leading-relaxed text-[#111827] focus:border-[#15803D] focus:outline-none focus:ring-2 focus:ring-[#4ADE80]/40"
               />
               {pendentes && <span className="mt-1 block text-xs text-[#92400E]">Ainda há campos entre colchetes para preencher.</span>}
-            </label>
+            </div>
           </div>
 
           {/* Prévia no estilo WhatsApp */}
