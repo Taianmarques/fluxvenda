@@ -6,7 +6,7 @@ import { OfertaHojeBar } from "../venda-escondida/OfertaHojeBar";
 import { MobileStickyCTA } from "../venda-escondida/MobileStickyCTA";
 import { Rastreamento } from "../venda-escondida/Rastreamento";
 import {
-  CaseStudySection, DeliverablesSection, DemonstrationSection, DiagnosisSection, FAQSection, FinalCTASection,
+  CaseStudySection, DeliverablesSection, DiagnosisSection, FAQSection, FinalCTASection,
   Footer, GuaranteeSection, HeroSection, MethodR3Section, OfferSection, PainSection, ValueComparisonSection,
 } from "../venda-escondida/secoes";
 import {
@@ -75,11 +75,11 @@ export default async function DinheiroParadoLanding() {
           titulo={<>Recupere vendas esquecidas no WhatsApp <span className="text-[#4ADE80]">em 3 passos simples.</span></>}
         />
         <NumerosFaixa />
+        <DiagnosisSection checkout={checkout} parte="lugares" />
         <PainSection checkout={checkout} />
         <OQueMudouSection />
-        <DiagnosisSection checkout={checkout} />
+        <DiagnosisSection checkout={checkout} parte="calculadora" />
         <MethodR3Section checkout={checkout} />
-        <DemonstrationSection checkout={checkout} />
         <CaseStudySection />
         <DeliverablesSection checkout={checkout} semComplementares />
         <BonusSection />

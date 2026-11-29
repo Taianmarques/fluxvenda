@@ -193,9 +193,11 @@ const LUGARES = [
   "Clientes antigos com potencial de recompra.",
 ];
 
-export function DiagnosisSection({ checkout }: { checkout: string }) {
+// parte: "lugares" (os 5 lugares) ou "calculadora" separadas; sem parte, as duas juntas
+export function DiagnosisSection({ checkout, parte }: { checkout: string; parte?: "lugares" | "calculadora" }) {
   return (
     <Secao>
+      {parte !== "calculadora" && (<>
       <div className="max-w-3xl">
         <Etiqueta>Diagnóstico</Etiqueta>
         <Titulo className="mt-4">Existem 5 lugares onde suas próximas vendas <Verde>podem estar escondidas.</Verde></Titulo>
@@ -221,8 +223,11 @@ export function DiagnosisSection({ checkout }: { checkout: string }) {
         </div>
       </div>
 
+      </>)}
+
       {/* Calculadora */}
-      <div className="mt-20 sm:mt-24">
+      {parte !== "lugares" && (
+      <div className={parte ? "" : "mt-20 sm:mt-24"}>
         <div className="mx-auto max-w-3xl text-center">
           <Titulo>Quanto dinheiro pode estar <Verde>escondido no seu WhatsApp?</Verde></Titulo>
           <p className="mt-4 text-lg text-[#4B5563]">Preencha com os números do seu negócio.</p>
@@ -234,6 +239,7 @@ export function DiagnosisSection({ checkout }: { checkout: string }) {
           <BotaoCTA href={checkout} local="calculadora" texto="QUERO APROVEITAR ESSAS OPORTUNIDADES" className="w-full sm:w-auto" />
         </div>
       </div>
+      )}
     </Secao>
   );
 }
