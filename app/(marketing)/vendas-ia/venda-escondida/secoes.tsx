@@ -19,7 +19,7 @@ export function Container({ children, className = "" }: { children: ReactNode; c
   return <div className={`mx-auto max-w-6xl px-4 sm:px-6 ${className}`}>{children}</div>;
 }
 
-function Secao({ id, fundo = "branco", children, className = "" }: { id?: string; fundo?: "branco" | "cinza"; children: ReactNode; className?: string }) {
+export function Secao({ id, fundo = "branco", children, className = "" }: { id?: string; fundo?: "branco" | "cinza"; children: ReactNode; className?: string }) {
   return (
     <section id={id} className={`${fundo === "cinza" ? "bg-[#F8FAF9]" : "bg-white"} text-[#111827] ${className}`}>
       <Container className="py-16 sm:py-20 md:py-24">{children}</Container>
@@ -27,7 +27,7 @@ function Secao({ id, fundo = "branco", children, className = "" }: { id?: string
   );
 }
 
-function Titulo({ children, className = "", escuro = false }: { children: ReactNode; className?: string; escuro?: boolean }) {
+export function Titulo({ children, className = "", escuro = false }: { children: ReactNode; className?: string; escuro?: boolean }) {
   return (
     <h2 className={`${fonteTitulo} text-balance text-[1.75rem] leading-[1.12] sm:text-4xl md:text-[2.75rem] tracking-[-0.025em] ${escuro ? "text-white" : "text-[#111827]"} ${className}`}>
       {children}
@@ -36,11 +36,11 @@ function Titulo({ children, className = "", escuro = false }: { children: ReactN
 }
 
 // Destaque verde: #15803D no claro (contraste AA), #4ADE80 no escuro
-function Verde({ children, escuro = false }: { children: ReactNode; escuro?: boolean }) {
+export function Verde({ children, escuro = false }: { children: ReactNode; escuro?: boolean }) {
   return <span className={escuro ? "text-[#4ADE80]" : "text-[#15803D]"}>{children}</span>;
 }
 
-function Etiqueta({ children, escuro = false }: { children: ReactNode; escuro?: boolean }) {
+export function Etiqueta({ children, escuro = false }: { children: ReactNode; escuro?: boolean }) {
   return <p className={`text-xs sm:text-[13px] font-semibold uppercase tracking-[0.16em] ${escuro ? "text-[#4ADE80]" : "text-[#15803D]"}`}>{children}</p>;
 }
 
@@ -59,9 +59,9 @@ export function BotaoCTA({ href, texto, local, grande = false, className = "" }:
 
 function Microcopy({ itens, escuro = false }: { itens: string[]; escuro?: boolean }) {
   return (
-    <p className={`flex flex-wrap text-sm ${escuro ? "text-[#D1D5DB]" : "text-[#4B5563]"}`}>
-      {itens.map((t, i) => <span key={t} className="whitespace-nowrap">{i > 0 && <span aria-hidden className="mx-2">·</span>}{t}</span>)}
-    </p>
+    <ul className={`flex flex-wrap gap-x-4 gap-y-1.5 text-sm ${escuro ? "text-[#D1D5DB]" : "text-[#4B5563]"}`}>
+      {itens.map(t => <li key={t} className="flex items-center gap-1.5 whitespace-nowrap"><Check size={14} strokeWidth={3} aria-hidden className={escuro ? "text-[#4ADE80]" : "text-[#15803D]"} />{t}</li>)}
+    </ul>
   );
 }
 
@@ -71,7 +71,7 @@ function SeloIlustrativo({ escuro = false }: { escuro?: boolean }) {
 
 // ── 01 · Hero ────────────────────────────────────────────────────────────────────────────────
 
-export function HeroSection({ checkout }: { checkout: string }) {
+export function HeroSection({ checkout, preTitulo }: { checkout: string; preTitulo?: string }) {
   return (
     <section id="topo" className="relative overflow-hidden bg-[#0D1511] text-white">
       <div aria-hidden className="pointer-events-none absolute right-[-10rem] top-[-12rem] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(closest-side,rgba(74,222,128,.10),transparent)]" />
@@ -80,7 +80,7 @@ export function HeroSection({ checkout }: { checkout: string }) {
 
         <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,.88fr)] lg:gap-x-14 lg:gap-y-8">
           <div className="min-w-0">
-            <Etiqueta escuro>Método de recuperação de vendas pelo WhatsApp</Etiqueta>
+            {preTitulo ? <p className="text-xl font-semibold leading-snug text-[#4ADE80] sm:text-2xl">{preTitulo}</p> : <Etiqueta escuro>Método de recuperação de vendas pelo WhatsApp</Etiqueta>}
             <h1 className={`${fonteTitulo} mt-5 text-balance text-[2.6rem] leading-[1.02] tracking-[-0.035em] text-white min-[380px]:text-[2.9rem] sm:text-6xl lg:text-[4.5rem]`}>
               Tem <span className="text-[#4ADE80]">dinheiro parado</span> no seu WhatsApp.
             </h1>
@@ -407,7 +407,7 @@ const ENTREGAVEIS: { titulo: string; texto: string; img: string; mockup: ReactNo
   },
 ];
 
-export function DeliverablesSection({ checkout }: { checkout: string }) {
+export function DeliverablesSection({ checkout, semComplementares = false }: { checkout: string; semComplementares?: boolean }) {
   return (
     <Secao fundo="cinza">
       <div className="max-w-3xl">
@@ -427,6 +427,7 @@ export function DeliverablesSection({ checkout }: { checkout: string }) {
         ))}
       </div>
 
+      {!semComplementares && (
       <div className="mt-14 border-t border-[#E5E7EB] pt-10">
         <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#4B5563]">Materiais complementares</p>
         <ul className="mt-5 grid gap-4 sm:grid-cols-3">
@@ -437,6 +438,7 @@ export function DeliverablesSection({ checkout }: { checkout: string }) {
           ))}
         </ul>
       </div>
+      )}
       <div className="mt-10 flex justify-center">
         <BotaoCTA href={checkout} local="entregaveis" texto="QUERO RECEBER TUDO ISSO" className="w-full sm:w-auto" />
       </div>
@@ -487,7 +489,7 @@ const RESUMO_OFERTA = [
   "Checklist de execução",
 ];
 
-export function OfferSection({ checkout, preco, precoDe }: { checkout: string; preco: string; precoDe: string }) {
+export function OfferSection({ checkout, preco, precoDe, comoRecebe = false }: { checkout: string; preco: string; precoDe: string; comoRecebe?: boolean }) {
   return (
     <section id="oferta" className="relative overflow-hidden bg-[#0D1511] text-white">
       <div aria-hidden className="pointer-events-none absolute bottom-[-14rem] left-1/2 h-[30rem] w-[56rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(74,222,128,.10),transparent)]" />
@@ -504,11 +506,11 @@ export function OfferSection({ checkout, preco, precoDe }: { checkout: string; p
               // eslint-disable-next-line @next/next/no-img-element
               <img src={IMAGENS.ofertaProduto} alt="Venda Escondida: manual e materiais complementares" loading="lazy" decoding="async" className="aspect-square w-full object-contain" />
             ) : (
-              <div className="relative aspect-[1/0.95] w-full">
-                <div className="absolute left-0 top-[8%] w-[44%] -rotate-6"><Checklist7Dias /></div>
-                <div className="absolute right-0 top-[2%] w-[48%] rotate-6"><Planilha /></div>
-                <div className="absolute right-0 bottom-[4%] w-[44%] rotate-3"><JanelaPrompt /></div>
-                <div className="absolute left-1/2 top-1/2 w-[44%] -translate-x-1/2 -translate-y-1/2"><CapaManual /></div>
+              <div className="relative aspect-[4/3] w-full sm:aspect-[1/0.95]">
+                <div className="absolute left-0 top-[8%] hidden w-[44%] -rotate-6 sm:block"><Checklist7Dias /></div>
+                <div className="absolute right-0 top-[2%] hidden w-[48%] rotate-6 sm:block"><Planilha /></div>
+                <div className="absolute right-0 bottom-[4%] hidden w-[44%] rotate-3 sm:block"><JanelaPrompt /></div>
+                <div className="absolute left-1/2 top-1/2 w-[50%] -translate-x-1/2 -translate-y-1/2 sm:w-[44%]"><CapaManual /></div>
               </div>
             )}
           </div>
@@ -530,6 +532,13 @@ export function OfferSection({ checkout, preco, precoDe }: { checkout: string; p
               <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-sm text-[#D1D5DB]">
                 <Lock size={14} aria-hidden className="text-[#D1D5DB]" /> Compra segura <span aria-hidden>·</span> Acesso digital imediato <span aria-hidden>·</span> Garantia de 7 dias
               </p>
+              {comoRecebe && (
+                <ol className="mt-6 grid grid-cols-3 gap-2 border-t border-white/12 pt-5 text-center text-[13px] leading-snug text-[#D1D5DB]">
+                  {["Faça a compra (Pix ou cartão)", "Receba o acesso por e-mail", "Comece o Dia 1 do plano"].map((t, i) => (
+                    <li key={t}><span className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#4ADE80] text-sm font-bold text-[#0D1511]">{i + 1}</span>{t}</li>
+                  ))}
+                </ol>
+              )}
             </div>
           </div>
         </div>
@@ -552,15 +561,17 @@ function SeloGarantia() {
   );
 }
 
-export function GuaranteeSection() {
+export function GuaranteeSection({ firme = false }: { firme?: boolean }) {
   return (
     <Secao>
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
         <SeloGarantia />
         <div>
-          <h2 className={`${fonteTitulo} text-2xl leading-snug tracking-[-0.02em] text-[#111827] sm:text-3xl`}>Você tem 7 dias para conhecer o {PRODUTO.nome}.</h2>
+          <h2 className={`${fonteTitulo} text-2xl leading-snug tracking-[-0.02em] text-[#111827] sm:text-3xl`}>{firme ? "Garantia de 7 dias. O risco é todo nosso." : `Você tem 7 dias para conhecer o ${PRODUTO.nome}.`}</h2>
           <p className="mt-3 text-base leading-relaxed text-[#4B5563] sm:text-lg">
-            Acesse o material, conheça o {PRODUTO.mecanismo} e explore todas as ferramentas disponíveis. Se considerar que o produto não atende às suas expectativas, poderá solicitar o reembolso dentro do prazo de sete dias.
+            {firme
+              ? `Acesse tudo, aplique o ${PRODUTO.mecanismo} e use as mensagens com os seus clientes. Se não gostar, por qualquer motivo, é só pedir dentro de 7 dias que devolvemos 100% do valor. Sem perguntas e sem burocracia.`
+              : `Acesse o material, conheça o ${PRODUTO.mecanismo} e explore todas as ferramentas disponíveis. Se considerar que o produto não atende às suas expectativas, poderá solicitar o reembolso dentro do prazo de sete dias.`}
           </p>
         </div>
       </div>
@@ -570,7 +581,7 @@ export function GuaranteeSection() {
 
 // ── 11 · FAQ ─────────────────────────────────────────────────────────────────────────────────
 
-export function FAQSection({ preco }: { preco: string }) {
+export function FAQSection({ preco, extras = [] }: { preco: string; extras?: [string, string][] }) {
   const faq: [string, string][] = [
     ["Para quem é o Venda Escondida?", "Para empresários, vendedores, lojistas, corretores, autônomos e prestadores de serviços que já têm contatos comerciais no WhatsApp: orçamentos enviados, clientes que pediram preço, negociações paradas e clientes antigos."],
     ["Funciona para o meu segmento?", "O método serve para quem vende por conversa no WhatsApp, em qualquer segmento. As mensagens são modelos para você adaptar ao seu produto, ao seu ticket e ao seu jeito de falar. Ele parte dos contatos que você já tem: quanto mais oportunidades acumuladas, mais material para trabalhar."],
@@ -588,7 +599,7 @@ export function FAQSection({ preco }: { preco: string }) {
       <div className="mx-auto max-w-3xl">
         <Titulo className="text-center">Perguntas <Verde>frequentes</Verde></Titulo>
         <div className="mt-10 divide-y divide-[#E5E7EB] border-y border-[#E5E7EB]">
-          {faq.map(([q, r]) => (
+          {[...faq, ...extras].map(([q, r]) => (
             <details key={q} name="faq-ve" className="ve-faq group">
               <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-[17px] font-semibold text-[#111827] hover:text-[#15803D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D] sm:text-lg">
                 {q}
