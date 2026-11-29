@@ -100,7 +100,7 @@ export function HeroSection({ checkout }: { checkout: string }) {
 
           <div className="flex flex-col items-start gap-3 lg:col-start-1 lg:row-start-2">
             <BotaoCTA href={checkout} local="hero" texto="QUERO RECUPERAR MINHAS VENDAS" grande className="w-full sm:w-auto" />
-            <Microcopy escuro itens={["Acesso imediato", "Pagamento único", "Garantia de 7 dias"]} />
+            <Microcopy escuro itens={["Acesso imediato", "Pagamento único", "Garantia de 7 dias", "Serve para qualquer segmento"]} />
           </div>
         </div>
       </Container>
@@ -118,7 +118,7 @@ const SITUACOES = [
   { Icone: TrendingDown, texto: "Precisa vender mais, mas não quer aumentar seus gastos com publicidade." },
 ];
 
-export function PainSection() {
+export function PainSection({ checkout }: { checkout: string }) {
   return (
     <Secao fundo="cinza">
       <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
@@ -135,6 +135,9 @@ export function PainSection() {
       <p className={`${fonteTitulo} mx-auto mt-14 max-w-4xl text-balance text-center text-xl leading-snug tracking-[-0.015em] text-[#111827] sm:text-2xl md:text-[1.75rem]`}>
         Enquanto você procura novos clientes, oportunidades que já custaram tempo, dinheiro e esforço <Verde>podem estar esquecidas dentro do seu WhatsApp.</Verde>
       </p>
+      <div className="mt-10 flex justify-center">
+        <BotaoCTA href={checkout} local="identificacao" texto="QUERO ENCONTRAR MINHAS VENDAS ESCONDIDAS" className="w-full sm:w-auto" />
+      </div>
     </Secao>
   );
 }
@@ -202,7 +205,7 @@ const ETAPAS = [
   { sigla: "R3", nome: "Reconverter", Icone: CircleDollarSign, texto: "Descubra o que impediu a compra, trabalhe objeções e conduza o cliente a uma nova decisão." },
 ];
 
-export function MethodR3Section() {
+export function MethodR3Section({ checkout }: { checkout: string }) {
   return (
     <Secao fundo="cinza">
       <div className="mx-auto max-w-3xl text-center">
@@ -228,6 +231,9 @@ export function MethodR3Section() {
       <p className={`${fonteTitulo} mt-16 text-center text-2xl tracking-[-0.02em] text-[#111827] sm:text-3xl`}>
         Quem abordar. O que mandar. <Verde>Como negociar.</Verde>
       </p>
+      <div className="mt-10 flex justify-center">
+        <BotaoCTA href={checkout} local="metodo" texto="QUERO APLICAR O MÉTODO R3" className="w-full sm:w-auto" />
+      </div>
     </Secao>
   );
 }
@@ -401,7 +407,7 @@ const ENTREGAVEIS: { titulo: string; texto: string; img: string; mockup: ReactNo
   },
 ];
 
-export function DeliverablesSection() {
+export function DeliverablesSection({ checkout }: { checkout: string }) {
   return (
     <Secao fundo="cinza">
       <div className="max-w-3xl">
@@ -431,13 +437,16 @@ export function DeliverablesSection() {
           ))}
         </ul>
       </div>
+      <div className="mt-10 flex justify-center">
+        <BotaoCTA href={checkout} local="entregaveis" texto="QUERO RECEBER TUDO ISSO" className="w-full sm:w-auto" />
+      </div>
     </Secao>
   );
 }
 
 // ── 08 · Comparação de valor ─────────────────────────────────────────────────────────────────
 
-export function ValueComparisonSection({ precoCentavos, preco }: { precoCentavos: number; preco: string }) {
+export function ValueComparisonSection({ checkout, precoCentavos, preco }: { checkout: string; precoCentavos: number; preco: string }) {
   const vendas = [50000, 100000, 500000];
   return (
     <Secao>
@@ -455,6 +464,9 @@ export function ValueComparisonSection({ precoCentavos, preco }: { precoCentavos
       <div className="mx-auto mt-10 max-w-2xl space-y-4 text-center text-lg leading-relaxed text-[#111827]">
         <p>Dependendo do seu ticket médio e da sua margem, recuperar uma única venda pode compensar todo o investimento de {preco} no {PRODUTO.nome}.</p>
         <p className="font-semibold">Você não precisa recuperar todos os clientes. Precisa começar a aproveitar melhor as oportunidades que já possui.</p>
+      </div>
+      <div className="mt-10 flex justify-center">
+        <BotaoCTA href={checkout} local="valor" texto="QUERO RECUPERAR MINHA PRIMEIRA VENDA" className="w-full sm:w-auto" />
       </div>
     </Secao>
   );
@@ -514,7 +526,7 @@ export function OfferSection({ checkout, preco, precoDe }: { checkout: string; p
               <p className="text-base text-[#D1D5DB]">{precoDe ? <>De <s>{precoDe}</s> por apenas</> : "Pagamento único de"}</p>
               <p className={`${fonteTitulo} mt-1 text-6xl leading-none tracking-[-0.04em] text-white tabular-nums sm:text-7xl`}>{preco}</p>
               <p className="mt-3 text-base font-medium text-[#4ADE80]">{precoDe ? "Pagamento único, sem mensalidades. Preço válido até 23h59 de hoje." : "Sem mensalidades."}</p>
-              <BotaoCTA href={checkout} local="oferta" texto="QUERO RECUPERAR MINHAS VENDAS AGORA" grande className="mt-7 w-full lg:px-5 lg:text-base" />
+              <BotaoCTA href={checkout} local="oferta" texto={`SIM, QUERO POR ${preco}`} grande className="mt-7 w-full lg:px-5 lg:text-base" />
               <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-sm text-[#D1D5DB]">
                 <Lock size={14} aria-hidden className="text-[#D1D5DB]" /> Compra segura <span aria-hidden>·</span> Acesso digital imediato <span aria-hidden>·</span> Garantia de 7 dias
               </p>

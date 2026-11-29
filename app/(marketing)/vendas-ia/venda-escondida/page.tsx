@@ -59,13 +59,13 @@ export default async function VendaEscondidaLanding() {
 
       <main>
         <HeroSection checkout={checkout} />
-        <PainSection />
+        <PainSection checkout={checkout} />
         <DiagnosisSection checkout={checkout} />
-        <MethodR3Section />
+        <MethodR3Section checkout={checkout} />
         <DemonstrationSection checkout={checkout} />
         <CaseStudySection />
-        <DeliverablesSection />
-        <ValueComparisonSection precoCentavos={precoCentavos} preco={preco} />
+        <DeliverablesSection checkout={checkout} />
+        <ValueComparisonSection checkout={checkout} precoCentavos={precoCentavos} preco={preco} />
         <OfferSection checkout={checkout} preco={preco} precoDe={precoDe} />
         <GuaranteeSection />
         <FAQSection preco={preco} />

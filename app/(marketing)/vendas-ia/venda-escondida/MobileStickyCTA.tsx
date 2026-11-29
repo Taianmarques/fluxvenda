@@ -45,7 +45,7 @@ export function MobileStickyCTA({ href, preco, precoDe }: { href: string; preco:
           tabIndex={visivel ? 0 : -1}
           className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#15803D] px-3 text-sm font-bold text-white hover:bg-[#166534]"
         >
-          QUERO RECUPERAR MINHAS VENDAS <ArrowRight size={16} className="flex-shrink-0" />
+          QUERO MINHAS VENDAS DE VOLTA <ArrowRight size={16} className="flex-shrink-0" />
         </a>
       </div>
     </div>
