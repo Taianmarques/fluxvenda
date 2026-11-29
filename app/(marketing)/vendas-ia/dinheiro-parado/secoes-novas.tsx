@@ -5,22 +5,23 @@ import { BotaoCTA, Container, Etiqueta, Secao, Titulo, Verde, fonteTitulo } from
 // Seções exclusivas da 2ª landing do Venda Escondida (/vendas-ia/dinheiro-parado). As demais são
 // reaproveitadas da landing original (../venda-escondida/secoes.tsx).
 
-// Faixa de números logo abaixo da primeira dobra (só números reais do produto)
+// Faixa de números logo abaixo da primeira dobra, no fundo escuro. Só números reais e
+// comprováveis: troque aqui quando houver dados de resultado (com a origem na legenda).
 const NUMEROS: [string, string][] = [
-  ["70", "mensagens prontas"],
-  ["30", "respostas para objeções"],
-  ["5", "campanhas de recuperação"],
-  ["7", "dias de plano de execução"],
+  ["70", "Mensagens prontas para WhatsApp"],
+  ["30", "Respostas para objeções"],
+  ["7 dias", "De plano de execução"],
+  ["R$ 0", "A mais em anúncios"],
 ];
 
 export function NumerosFaixa() {
   return (
-    <section aria-label="O que vem no Venda Escondida" className="border-y border-[#E5E7EB] bg-white text-[#111827]">
-      <Container className="grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4">
+    <section aria-label="O que vem no Venda Escondida" className="border-t border-white/10 bg-[#0D1511] text-white">
+      <Container className="grid grid-cols-2 gap-x-4 gap-y-8 py-10 sm:py-12 md:grid-cols-4">
         {NUMEROS.map(([n, t]) => (
           <div key={t} className="px-2 text-center">
-            <p className={`${fonteTitulo} text-4xl tracking-[-0.03em] text-[#15803D] sm:text-5xl`}>{n}</p>
-            <p className="mt-1 text-sm font-medium text-[#4B5563] sm:text-base">{t}</p>
+            <p className={`${fonteTitulo} text-[2rem] leading-none tracking-[-0.03em] text-[#4ADE80] sm:text-5xl`}>{n}</p>
+            <p className="mt-3 text-sm leading-snug text-white sm:text-base">{t}</p>
           </div>
         ))}
       </Container>
