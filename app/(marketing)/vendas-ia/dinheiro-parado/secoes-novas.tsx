@@ -1,4 +1,4 @@
-import { Check, Coffee, ListChecks, LockOpen, Megaphone, MessageCircle, MessageSquareText, Pizza, Repeat, Search, ShieldCheck, X } from "lucide-react";
+import { Check, Coffee, ListChecks, LockOpen, MessageCircle, MessageSquareText, Pizza, Repeat, Search, ShieldCheck, X } from "lucide-react";
 import { FolhaDoc, Planilha } from "../venda-escondida/Mockups";
 import { BotaoCTA, Container, Etiqueta, Secao, Titulo, Verde, fonteTitulo } from "../venda-escondida/secoes";
 
@@ -26,39 +26,6 @@ export function NumerosFaixa() {
         </div>
       </Container>
     </section>
-  );
-}
-
-// "O que mudou": anúncio caro × venda que você já começou
-export function OQueMudouSection() {
-  const novo = ["Pagar o anúncio", "Disputar a atenção no feed", "Gerar o primeiro contato", "Construir confiança do zero", "Explicar tudo de novo"];
-  const esquecido = ["Já conhece você", "Já pediu preço ou orçamento", "Já conversou com você", "Já mostrou interesse", "Falta a mensagem certa"];
-  return (
-    <Secao>
-      <div className="mx-auto max-w-3xl text-center">
-        <Etiqueta>O que mudou</Etiqueta>
-        <Titulo className="mt-4">O anúncio ficou caro. <Verde>A venda mais barata agora é a que você já começou.</Verde></Titulo>
-        <p className="mt-5 text-lg leading-relaxed text-[#4B5563]">Cada orçamento parado já custou anúncio, tempo e conversa. Retomar custa uma mensagem.</p>
-      </div>
-      <div className="mx-auto mt-12 grid max-w-4xl gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-[#E5E7EB] bg-[#F8FAF9] p-6 sm:p-8">
-          <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#4B5563]"><Megaphone size={16} aria-hidden /> Cliente novo</p>
-          <ul className="mt-5 space-y-3">
-            {novo.map(t => <li key={t} className="flex items-center gap-3 text-[#111827]"><span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#9CA3AF]" />{t}</li>)}
-          </ul>
-        </div>
-        <div className="rounded-2xl border-2 border-[#15803D] bg-white p-6 sm:p-8">
-          <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#15803D]"><Check size={16} strokeWidth={3} aria-hidden /> Cliente esquecido no WhatsApp</p>
-          <ul className="mt-5 space-y-3">
-            {esquecido.map((t, i) => (
-              <li key={t} className={`flex items-center gap-3 ${i === esquecido.length - 1 ? "font-semibold text-[#15803D]" : "text-[#111827]"}`}>
-                <Check size={16} strokeWidth={3} className="flex-shrink-0 text-[#15803D]" aria-hidden />{t}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </Secao>
   );
 }
 

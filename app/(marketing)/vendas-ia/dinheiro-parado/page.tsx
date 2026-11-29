@@ -7,10 +7,10 @@ import { MobileStickyCTA } from "../venda-escondida/MobileStickyCTA";
 import { Rastreamento } from "../venda-escondida/Rastreamento";
 import {
   CaseStudySection, DeliverablesSection, DiagnosisSection, FAQSection, FinalCTASection,
-  Footer, GuaranteeSection, HeroSection, MethodR3Section, OfferSection, PainSection, ValueComparisonSection,
+  Footer, GuaranteeSection, HeroSection, MethodR3Section, OfferSection, ValueComparisonSection,
 } from "../venda-escondida/secoes";
 import {
-  BonusSection, EscolhasSection, FAQ_EXTRAS, MenosQueSection, NumerosFaixa, OQueMudouSection, PerguntaSimSection,
+  BonusSection, EscolhasSection, FAQ_EXTRAS, MenosQueSection, NumerosFaixa, PerguntaSimSection,
   Plano7DiasSection, PorQueBaratoSection,
 } from "./secoes-novas";
 
@@ -77,8 +77,6 @@ export default async function DinheiroParadoLanding() {
         <NumerosFaixa />
         <DiagnosisSection checkout={checkout} parte="lugares" />
         <Plano7DiasSection checkout={checkout} />
-        <PainSection checkout={checkout} />
-        <OQueMudouSection />
         <DiagnosisSection checkout={checkout} parte="calculadora" />
         <MethodR3Section checkout={checkout} />
         <CaseStudySection />
