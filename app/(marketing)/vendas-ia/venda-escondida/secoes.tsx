@@ -73,29 +73,47 @@ function SeloIlustrativo({ escuro = false }: { escuro?: boolean }) {
 
 // Com `beneficios`, o topo fica no formato "celular primeiro": centralizado no celular, cartões de
 // benefício com check no lugar do parágrafo e o botão antes do visual (cabe na primeira tela).
-export function HeroSection({ checkout, preTitulo, titulo, visual, beneficios }: { checkout: string; preTitulo?: string; titulo?: ReactNode; visual?: ReactNode; beneficios?: string[] }) {
+export function HeroSection({ checkout, preTitulo, titulo, visual, beneficios, foto }: { checkout: string; preTitulo?: string; titulo?: ReactNode; visual?: ReactNode; beneficios?: { sigla?: string; titulo?: string; texto: string }[]; foto?: { celular: string; computador: string; alt: string } }) {
   const compacto = !!beneficios?.length;
-  const semVisual = visual === null; // null = topo só com texto (sem motion nem imagem)
+  // foto: no celular/tablet vira faixa no alto (o texto sobe por cima do degradê); no computador fica à direita
+  const vis = foto ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={foto.computador} alt={foto.alt} width={780} height={854} loading="lazy" decoding="async" className="h-auto w-full [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_72%,transparent),linear-gradient(to_right,transparent,black_22%,black_78%,transparent)]" />
+  ) : visual;
+  const semVisual = vis === null; // null = topo só com texto (sem motion nem imagem)
   return (
     <section id="topo" className="relative overflow-hidden bg-[#0D1511] text-white">
-      <div aria-hidden className="pointer-events-none absolute right-[-10rem] top-[-12rem] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(closest-side,rgba(74,222,128,.10),transparent)]" />
-      <Container className={`relative ${compacto ? "pt-4 pb-12 sm:pt-6 sm:pb-20 md:pb-24" : "pt-6 pb-16 sm:pb-20 md:pb-24"}`}>
-        <p className={`${fonteTitulo} text-base tracking-tight text-white ${compacto ? "text-center lg:text-left" : ""}`}>Venda <span className="text-[#4ADE80]">Escondida</span></p>
+      <div aria-hidden className="pointer-events-none absolute right-[-10rem] top-[-12rem] z-[1] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(closest-side,rgba(74,222,128,.10),transparent)]" />
+      {foto && (
+        <div className="relative lg:hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={foto.celular} alt={foto.alt} width={840} height={600} fetchPriority="high" decoding="async" className="mx-auto h-[180px] w-full max-w-[560px] object-cover object-[50%_15%] [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)] min-[380px]:h-[215px] sm:h-[340px]" />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(13,21,17,.7)_0%,transparent_22%,transparent_45%,#0D1511_88%)]" />
+          <p className={`${fonteTitulo} absolute inset-x-0 top-3 text-center text-base tracking-tight text-white`}>Venda <span className="text-[#4ADE80]">Escondida</span></p>
+        </div>
+      )}
+      <Container className={`relative ${foto ? "z-10 -mt-20 lg:mt-0" : ""} ${compacto ? "pt-4 pb-12 sm:pt-6 sm:pb-20 md:pb-24" : "pt-6 pb-16 sm:pb-20 md:pb-24"}`}>
+        <p className={`${fonteTitulo} text-base tracking-tight text-white ${compacto ? "text-center lg:text-left" : ""} ${foto ? "hidden lg:block" : ""}`}>Venda <span className="text-[#4ADE80]">Escondida</span></p>
 
-        <div className={`grid grid-cols-[minmax(0,1fr)] sm:mt-14 lg:gap-x-14 lg:gap-y-8 ${semVisual ? "lg:max-w-3xl" : "lg:grid-cols-[minmax(0,1.12fr)_minmax(0,.88fr)]"} ${compacto ? "mt-4 gap-6" : "mt-10 gap-10"}`}>
+        <div className={`grid grid-cols-[minmax(0,1fr)] ${foto ? "sm:mt-2 lg:mt-14" : "sm:mt-14"} lg:gap-x-14 lg:gap-y-8 ${semVisual ? "lg:max-w-3xl" : "lg:grid-cols-[minmax(0,1.12fr)_minmax(0,.88fr)]"} ${compacto ? (foto ? "mt-4 gap-4 sm:gap-6" : "mt-4 gap-6") : "mt-10 gap-10"}`}>
           <div className={`min-w-0 ${compacto ? "text-center lg:text-left" : ""}`}>
             {preTitulo
-              ? <p className={`font-semibold leading-snug text-[#4ADE80] ${compacto ? "text-base sm:text-2xl" : "text-xl sm:text-2xl"}`}>{preTitulo}</p>
+              ? <p className={`font-semibold leading-snug text-[#4ADE80] ${compacto ? "text-base sm:text-2xl" : "text-xl sm:text-2xl"} ${foto ? "hidden lg:block" : ""}`}>{preTitulo}</p>
               : <Etiqueta escuro>Método de recuperação de vendas pelo WhatsApp</Etiqueta>}
-            <h1 className={`${fonteTitulo} text-balance tracking-[-0.035em] text-white ${compacto ? "mt-3 sm:mt-5" : "mt-5"} ${titulo ? (compacto ? "text-[2.05rem] leading-[1.06] min-[380px]:text-[2.3rem] sm:text-[3.4rem] lg:text-[4rem]" : "text-[2.3rem] leading-[1.05] min-[380px]:text-[2.55rem] sm:text-[3.4rem] lg:text-[4rem]") : "text-[2.6rem] leading-[1.02] min-[380px]:text-[2.9rem] sm:text-6xl lg:text-[4.5rem]"}`}>
+            <h1 className={`${fonteTitulo} text-balance tracking-[-0.035em] text-white ${compacto ? (foto ? "lg:mt-5" : "mt-3 sm:mt-5") : "mt-5"} ${titulo ? (compacto ? "text-[2.05rem] leading-[1.06] min-[380px]:text-[2.3rem] sm:text-[3.4rem] lg:text-[4rem]" : "text-[2.3rem] leading-[1.05] min-[380px]:text-[2.55rem] sm:text-[3.4rem] lg:text-[4rem]") : "text-[2.6rem] leading-[1.02] min-[380px]:text-[2.9rem] sm:text-6xl lg:text-[4.5rem]"}`}>
               {titulo ?? <>Tem <span className="text-[#4ADE80]">dinheiro parado</span> no seu WhatsApp.</>}
             </h1>
             {compacto ? (
-              <ul className="mx-auto mt-5 max-w-xl space-y-2 text-left sm:mt-6 sm:space-y-2.5 lg:mx-0">
+              <ul className="mx-auto mt-4 max-w-xl space-y-2 text-left sm:mt-6 sm:space-y-2.5 lg:mx-0">
                 {beneficios!.map(b => (
-                  <li key={b} className="flex items-center gap-3 rounded-xl border border-[#4ADE80]/35 bg-white/[.04] px-3.5 py-2.5 sm:py-3">
-                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#4ADE80] text-[#0D1511]"><Check size={15} strokeWidth={3.5} aria-hidden /></span>
-                    <span className="text-[15px] leading-snug text-white sm:text-base">{b}</span>
+                  <li key={b.texto} className="flex items-center gap-3 rounded-xl border border-[#4ADE80]/35 bg-white/[.04] px-3.5 py-2 sm:py-3">
+                    {b.sigla
+                      ? <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#4ADE80] font-[family-name:var(--ve-titulo)] text-sm font-extrabold text-[#0D1511]">{b.sigla}</span>
+                      : <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#4ADE80] text-[#0D1511]"><Check size={15} strokeWidth={3.5} aria-hidden /></span>}
+                    <span className="leading-snug">
+                      {b.titulo && <span className="block text-[13px] font-bold uppercase tracking-[0.1em] text-[#4ADE80]">{b.titulo}</span>}
+                      <span className="block text-[15px] text-white sm:text-base">{b.texto}</span>
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -112,8 +130,8 @@ export function HeroSection({ checkout, preTitulo, titulo, visual, beneficios }:
           </div>
 
           {/* Visual (motion ou imagem; visual={null} = sem visual). Sem `beneficios`, no celular fica entre o texto e o botão; com, depois do botão */}
-          {!semVisual && <div className={`relative mx-auto w-full max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center ${compacto ? "order-3 mt-3 lg:order-none lg:mt-0" : ""}`}>
-            {visual ?? <>
+          {!semVisual && <div className={`relative mx-auto w-full max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center ${compacto ? "order-3 mt-3 lg:order-none lg:mt-0" : ""} ${foto ? "hidden lg:block" : ""}`}>
+            {vis ?? <>
               <MotionConversas />
               <p className="mt-5 text-center"><SeloIlustrativo escuro /></p>
             </>}

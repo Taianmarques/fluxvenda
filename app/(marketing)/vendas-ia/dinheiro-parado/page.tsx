@@ -66,11 +66,11 @@ export default async function DinheiroParadoLanding() {
         <HeroSection
           checkout={checkout}
           preTitulo="Mandou orçamento e o cliente sumiu?"
-          visual={null}
+          foto={{ celular: "/venda-escondida/hero-celular.webp", computador: "/venda-escondida/hero-computador.webp", alt: "Homem olhando as conversas no celular" }}
           beneficios={[
-            "Saiba exatamente quem abordar primeiro",
-            "70 mensagens prontas que não parecem cobrança",
-            "Plano de 7 dias, sem gastar mais com anúncios",
+            { sigla: "R1", titulo: "Rastrear", texto: "Saiba quem abordar primeiro" },
+            { sigla: "R2", titulo: "Reativar", texto: "Retome sem parecer insistente" },
+            { sigla: "R3", titulo: "Reconverter", texto: "Contorne objeções e feche a venda" },
           ]}
           titulo={<>Recupere vendas esquecidas no WhatsApp <span className="text-[#4ADE80]">em 3 passos simples.</span></>}
         />
