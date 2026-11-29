@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle, Clock, Copy, PlayCircle, Terminal, Video,
+  ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle, Clock, Copy, MessageSquareText, PlayCircle, Terminal, Video,
 } from "lucide-react";
 import type { AulaCurso, ComandoCurso, ModuloCurso } from "@/lib/curso";
 
@@ -90,11 +90,13 @@ function ListaComandos({ comandos }: { comandos: ComandoCurso[] }) {
   return <div className="space-y-3">{comandos.map(c => <ComandoCard key={c.id} c={c} />)}</div>;
 }
 
-export function CursoClient({ produto, modulos, concluidasIniciais, aulaInicial }: {
+export function CursoClient({ produto, modulos, concluidasIniciais, aulaInicial, atalhos = [] }: {
   produto: { nome: string; beneficio: string };
   modulos: ModuloCurso[];
   concluidasIniciais: string[];
   aulaInicial: string | null;
+  // Ferramentas próprias do produto (ex.: Biblioteca de Mensagens R3 do Venda Escondida)
+  atalhos?: { titulo: string; descricao: string; href: string }[];
 }) {
   const aulas: AulaComModulo[] = useMemo(
     () => modulos.flatMap(m => m.aulas.map(a => ({ ...a, modulo: m }))).map((a, indice) => ({ ...a, indice })),
@@ -185,6 +187,21 @@ export function CursoClient({ produto, modulos, concluidasIniciais, aulaInicial 
             </div>
           )}
         </section>
+
+        {atalhos.length > 0 && (
+          <section className="grid gap-3 sm:grid-cols-2">
+            {atalhos.map(a => (
+              <Link key={a.href} href={a.href} className={`${cartao} group flex items-center gap-4 p-4 md:p-5 hover:border-indigo-300`}>
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700"><MessageSquareText size={20} /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold text-slate-900">{a.titulo}</span>
+                  <span className="mt-0.5 block text-sm text-slate-500">{a.descricao}</span>
+                </span>
+                <ArrowRight size={18} className="flex-shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            ))}
+          </section>
+        )}
 
         <div ref={topoRef} className="scroll-mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
           {/* Principal */}
