@@ -11,7 +11,7 @@ import {
 } from "../venda-escondida/secoes";
 import {
   BonusSection, EscolhasSection, FAQ_EXTRAS, MenosQueSection, NumerosFaixa, OQueMudouSection, PerguntaSimSection,
-  PorQueBaratoSection,
+  Plano7DiasSection, PorQueBaratoSection,
 } from "./secoes-novas";
 
 // 2ª landing do Venda Escondida (versão para teste A/B da /vendas-ia/venda-escondida): mesma base,
@@ -76,6 +76,7 @@ export default async function DinheiroParadoLanding() {
         />
         <NumerosFaixa />
         <DiagnosisSection checkout={checkout} parte="lugares" />
+        <Plano7DiasSection checkout={checkout} />
         <PainSection checkout={checkout} />
         <OQueMudouSection />
         <DiagnosisSection checkout={checkout} parte="calculadora" />

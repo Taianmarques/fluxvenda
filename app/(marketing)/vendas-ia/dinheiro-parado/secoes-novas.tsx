@@ -1,4 +1,4 @@
-import { Check, Coffee, Megaphone, Pizza, X } from "lucide-react";
+import { Check, Coffee, ListChecks, LockOpen, Megaphone, MessageCircle, MessageSquareText, Pizza, Repeat, Search, ShieldCheck, X } from "lucide-react";
 import { FolhaDoc, Planilha } from "../venda-escondida/Mockups";
 import { BotaoCTA, Container, Etiqueta, Secao, Titulo, Verde, fonteTitulo } from "../venda-escondida/secoes";
 
@@ -59,6 +59,52 @@ export function OQueMudouSection() {
         </div>
       </div>
     </Secao>
+  );
+}
+
+// Plano de 7 dias (fundo escuro): uma missão por dia, com a ferramenta usada em cada uma
+const DIAS: { titulo: string; texto: string; ferramenta: string; Icone: typeof Check }[] = [
+  { titulo: "Encontre suas vendas esquecidas", texto: "Abra seu WhatsApp e identifique quem tem potencial de compra.", ferramenta: "Mapa de oportunidades", Icone: Search },
+  { titulo: "Recupere orçamentos", texto: "Envie mensagens prontas para quem recebeu orçamento e não respondeu.", ferramenta: "Mensagens de recuperação", Icone: MessageSquareText },
+  { titulo: "Reative clientes que sumiram", texto: "Retome conversas com quem demonstrou interesse e desapareceu.", ferramenta: "Scripts de reativação", Icone: MessageCircle },
+  { titulo: "Destrave negociações", texto: "Aborde clientes que disseram que iriam pensar ou comprar depois.", ferramenta: "Scripts de negociação", Icone: LockOpen },
+  { titulo: "Venda novamente para clientes antigos", texto: "Envie abordagens estratégicas para estimular novas compras.", ferramenta: "Campanhas de recompra", Icone: Repeat },
+  { titulo: "Contorne as objeções", texto: "Saiba o que responder quando o cliente apresentar uma dificuldade.", ferramenta: "30 respostas prontas", Icone: ShieldCheck },
+  { titulo: "Avance para o fechamento", texto: "Retome as negociações abertas e acompanhe seus resultados.", ferramenta: "Checklist de follow-up", Icone: ListChecks },
+];
+
+export function Plano7DiasSection({ checkout }: { checkout: string }) {
+  return (
+    <section className="bg-[#0D1511] text-white">
+      <Container className="py-16 sm:py-20 md:py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <Etiqueta escuro>Simples, prático e pronto para aplicar</Etiqueta>
+          <Titulo escuro className="mt-4">Apenas <span className="text-[#4ADE80]">30 minutos por dia</span> para colocar suas vendas esquecidas de volta em negociação.</Titulo>
+          <p className="mt-5 text-lg leading-relaxed text-[#D1D5DB]">Durante 7 dias, você terá uma missão diária, mensagens prontas e orientações sobre o que fazer.</p>
+        </div>
+        <ol className="mx-auto mt-12 max-w-3xl divide-y divide-white/10 border-y border-white/10">
+          {DIAS.map(({ titulo, texto, ferramenta, Icone }, i) => (
+            <li key={titulo} className="flex gap-4 py-5 sm:gap-6 sm:py-6">
+              <span className="flex h-16 w-14 flex-shrink-0 flex-col items-center justify-center rounded-xl bg-[#4ADE80]/[.12] sm:h-[72px] sm:w-16">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#86EFAC]">Dia</span>
+                <span className={`${fonteTitulo} text-2xl leading-none text-[#4ADE80] sm:text-[1.7rem]`}>{String(i + 1).padStart(2, "0")}</span>
+              </span>
+              <div className="min-w-0">
+                <h3 className={`${fonteTitulo} text-lg leading-snug text-white sm:text-xl`}>{titulo}</h3>
+                <p className="mt-1 text-base leading-relaxed text-[#D1D5DB]">{texto}</p>
+                <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-[#4ADE80]"><Icone size={15} aria-hidden />{ferramenta}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className={`${fonteTitulo} mt-12 text-center text-2xl tracking-[-0.02em] text-white sm:text-3xl`}>
+          Uma missão por dia. <span className="text-[#4ADE80]">Tudo pronto para aplicar.</span>
+        </p>
+        <div className="mt-8 flex justify-center">
+          <BotaoCTA href={checkout} local="plano-7-dias" texto="QUERO COMEÇAR O DIA 1" grande className="w-full sm:w-auto" />
+        </div>
+      </Container>
+    </section>
   );
 }
 
