@@ -71,7 +71,7 @@ function SeloIlustrativo({ escuro = false }: { escuro?: boolean }) {
 
 // ── 01 · Hero ────────────────────────────────────────────────────────────────────────────────
 
-export function HeroSection({ checkout, preTitulo, titulo }: { checkout: string; preTitulo?: string; titulo?: ReactNode }) {
+export function HeroSection({ checkout, preTitulo, titulo, visual }: { checkout: string; preTitulo?: string; titulo?: ReactNode; visual?: ReactNode }) {
   return (
     <section id="topo" className="relative overflow-hidden bg-[#0D1511] text-white">
       <div aria-hidden className="pointer-events-none absolute right-[-10rem] top-[-12rem] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(closest-side,rgba(74,222,128,.10),transparent)]" />
@@ -94,8 +94,10 @@ export function HeroSection({ checkout, preTitulo, titulo }: { checkout: string;
 
           {/* Motion: vendas paradas no WhatsApp sendo recuperadas (no celular fica entre o texto e o botão) */}
           <div className="relative mx-auto w-full max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-            <MotionConversas />
-            <p className="mt-5 text-center"><SeloIlustrativo escuro /></p>
+            {visual ?? <>
+              <MotionConversas />
+              <p className="mt-5 text-center"><SeloIlustrativo escuro /></p>
+            </>}
           </div>
 
           <div className="flex flex-col items-start gap-3 lg:col-start-1 lg:row-start-2">
