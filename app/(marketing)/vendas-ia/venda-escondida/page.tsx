@@ -7,12 +7,11 @@ import { Rastreamento } from "./Rastreamento";
 import {
   CaseStudySection, DeliverablesSection, DemonstrationSection, DiagnosisSection, FAQSection, FinalCTASection,
   Footer, GuaranteeSection, HeroSection, MethodR3Section, OfferSection, PainSection, ValueComparisonSection,
-  VSLSection,
 } from "./secoes";
 
 // Landing "Venda Escondida" (Método R3). Mesma estrutura da landing Gestor com IA, com
 // identidade própria: verde, branco e fundo escuro só na primeira dobra e na oferta.
-// Configurações (preço, checkout, VSL, imagens, rodapé, rastreamento, estudos de caso) em config.ts.
+// Configurações (preço, checkout, imagens, rodapé, rastreamento, estudos de caso) em config.ts.
 
 export const dynamic = "force-dynamic";
 
@@ -55,7 +54,6 @@ export default async function VendaEscondidaLanding() {
 
       <main>
         <HeroSection checkout={checkout} />
-        <VSLSection />
         <PainSection />
         <DiagnosisSection checkout={checkout} />
         <MethodR3Section />

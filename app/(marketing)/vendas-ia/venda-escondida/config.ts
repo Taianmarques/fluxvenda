@@ -1,8 +1,8 @@
 // Configurações editáveis da landing "Venda Escondida". Tudo o que muda sem mexer no layout fica
-// aqui: preço, checkout, vídeo, imagens, suporte, rastreamento e estudos de caso.
+// aqui: preço, checkout, imagens, suporte, rastreamento e estudos de caso.
 //
-// Campos vazios ("") ficam ocultos na página ou usam a versão provisória (mockup desenhado em CSS,
-// moldura do vídeo). Variáveis de ambiente, quando definidas, têm prioridade.
+// Campos vazios ("") ficam ocultos na página ou usam a versão provisória (mockup desenhado em CSS).
+// Variáveis de ambiente, quando definidas, têm prioridade.
 
 export const PRODUTO = {
   nome: "Venda Escondida",
@@ -10,25 +10,16 @@ export const PRODUTO = {
 };
 
 // Preço exibido. Se a oferta OFERTA_SLUG existir na plataforma, a página usa o preço cadastrado nela.
-export const PRECO_CENTAVOS = 6700;
+export const PRECO_CENTAVOS = 4790;
 export const OFERTA_SLUG = "venda-escondida";
 
 // Checkout: por padrão, o checkout da própria plataforma (/comprar/<oferta>). Para usar um checkout
 // externo, defina VENDA_ESCONDIDA_CHECKOUT_URL no .env. Os parâmetros UTM da visita são repassados.
 export const CHECKOUT_URL = process.env.VENDA_ESCONDIDA_CHECKOUT_URL?.trim() || `/comprar/${OFERTA_SLUG}`;
 
-// VSL (60 a 90 s): link do Vimeo, do YouTube ou de um arquivo .mp4. Vazio = moldura "vídeo em produção".
-export const VSL = {
-  url: "",
-  // Imagem de capa (WebP/AVIF em /public). Vazio = capa desenhada na página.
-  thumbnail: "",
-  duracao: "1 min 30 s",
-};
-
 // Mockups definitivos (WebP/AVIF em /public, ex.: "/venda-escondida/manual.webp").
 // Vazio = mockup provisório desenhado em CSS.
 export const IMAGENS = {
-  heroProduto: "",
   ofertaProduto: "",
   manual: "",
   mensagens: "",

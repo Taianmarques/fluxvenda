@@ -10,7 +10,6 @@ import Script from "next/script";
 //   PageView           → automático (snippet do Pixel / config do GA4)
 //   ViewContent        → ao abrir a página
 //   ClicouCTA          → clique em qualquer botão de compra (data-ve-cta="local")
-//   VSL_Play, VSL_25…  → reprodução e progresso da VSL (VSLPlayer)
 //   UsouCalculadora    → 1ª interação com a calculadora
 //   ViuOferta          → seção #oferta entrou na tela
 // InitiateCheckout e Purchase NÃO disparam aqui: o primeiro é do checkout ao iniciar de fato, o

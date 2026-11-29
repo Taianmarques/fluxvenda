@@ -4,9 +4,9 @@ import {
   Search, TrendingDown, Zap,
 } from "lucide-react";
 import { CapaManual, CelularConversa, Checklist7Dias, FolhaDoc, JanelaPrompt, Planilha } from "./Mockups";
+import { MotionConversas } from "./MotionConversas";
 import { RevenueCalculator } from "./RevenueCalculator";
-import { VSLPlayer } from "./VSLPlayer";
-import { ESTUDOS_DE_CASO, IMAGENS, LEGAL, PRODUTO, VSL } from "./config";
+import { ESTUDOS_DE_CASO, IMAGENS, LEGAL, PRODUTO } from "./config";
 
 // Seções da landing "Venda Escondida", na ordem do briefing. Corpo em fundo claro; fundo escuro
 // só na primeira dobra (Hero) e na oferta. Todas as cores de texto são definidas explicitamente.
@@ -92,24 +92,10 @@ export function HeroSection({ checkout }: { checkout: string }) {
             </p>
           </div>
 
-          {/* Mockup do produto (no celular fica entre o texto e o botão) */}
-          <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-center">
-            <div className="relative mx-auto flex items-end justify-center gap-0 pr-6 sm:pr-10">
-              <div className="w-[58%] max-w-[250px] -rotate-3">
-                <CapaManual src={IMAGENS.heroProduto} prioridade />
-              </div>
-              <div className="-ml-[5%] mb-[-6%] w-[48%] max-w-[230px] rotate-2">
-                <CelularConversa
-                  compacto
-                  mensagens={[
-                    { de: "cliente", texto: "Vou pensar e te falo", hora: "12 out" },
-                    { de: "voce", texto: "Oi, Ana! Ficou alguma dúvida sobre as condições que te passei?", hora: "09:14" },
-                    { de: "cliente", texto: "Na verdade ficou acima do que eu queria. Tem como parcelar?", hora: "09:31" },
-                  ]}
-                />
-              </div>
-            </div>
-            <p className="mt-10 text-center"><SeloIlustrativo escuro /></p>
+          {/* Motion: vendas paradas no WhatsApp sendo recuperadas (no celular fica entre o texto e o botão) */}
+          <div className="relative mx-auto w-full max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+            <MotionConversas />
+            <p className="mt-5 text-center"><SeloIlustrativo escuro /></p>
           </div>
 
           <div className="flex flex-col items-start gap-3 lg:col-start-1 lg:row-start-2">
@@ -119,21 +105,6 @@ export function HeroSection({ checkout }: { checkout: string }) {
         </div>
       </Container>
     </section>
-  );
-}
-
-// ── 02 · VSL ─────────────────────────────────────────────────────────────────────────────────
-
-export function VSLSection() {
-  return (
-    <Secao>
-      <div className="mx-auto max-w-3xl text-center">
-        <Titulo>Antes de investir mais dinheiro em anúncios, <Verde>assista a este vídeo.</Verde></Titulo>
-      </div>
-      <div className="mx-auto mt-10 max-w-4xl">
-        <VSLPlayer url={VSL.url} thumbnail={VSL.thumbnail} titulo="Venda Escondida: o Método R3 em 90 segundos" duracao={VSL.duracao} />
-      </div>
-    </Secao>
   );
 }
 
