@@ -475,7 +475,7 @@ const RESUMO_OFERTA = [
   "Checklist de execução",
 ];
 
-export function OfferSection({ checkout, preco }: { checkout: string; preco: string }) {
+export function OfferSection({ checkout, preco, precoDe }: { checkout: string; preco: string; precoDe: string }) {
   return (
     <section id="oferta" className="relative overflow-hidden bg-[#0D1511] text-white">
       <div aria-hidden className="pointer-events-none absolute bottom-[-14rem] left-1/2 h-[30rem] w-[56rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(74,222,128,.10),transparent)]" />
@@ -511,9 +511,9 @@ export function OfferSection({ checkout, preco }: { checkout: string; preco: str
               ))}
             </ul>
             <div className="mt-8 border-t border-white/12 pt-8">
-              <p className="text-base text-[#D1D5DB]">Pagamento único de</p>
+              <p className="text-base text-[#D1D5DB]">{precoDe ? <>De <s>{precoDe}</s> por apenas</> : "Pagamento único de"}</p>
               <p className={`${fonteTitulo} mt-1 text-6xl leading-none tracking-[-0.04em] text-white tabular-nums sm:text-7xl`}>{preco}</p>
-              <p className="mt-3 text-base font-medium text-[#4ADE80]">Sem mensalidades.</p>
+              <p className="mt-3 text-base font-medium text-[#4ADE80]">{precoDe ? "Pagamento único, sem mensalidades. Preço válido até 23h59 de hoje." : "Sem mensalidades."}</p>
               <BotaoCTA href={checkout} local="oferta" texto="QUERO RECUPERAR MINHAS VENDAS AGORA" grande className="mt-7 w-full lg:px-5 lg:text-base" />
               <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-sm text-[#D1D5DB]">
                 <Lock size={14} aria-hidden className="text-[#D1D5DB]" /> Compra segura <span aria-hidden>·</span> Acesso digital imediato <span aria-hidden>·</span> Garantia de 7 dias
@@ -593,13 +593,13 @@ export function FAQSection({ preco }: { preco: string }) {
 
 // ── 12 · CTA final ───────────────────────────────────────────────────────────────────────────
 
-export function FinalCTASection({ checkout, preco }: { checkout: string; preco: string }) {
+export function FinalCTASection({ checkout, preco, precoDe }: { checkout: string; preco: string; precoDe: string }) {
   return (
     <section id="cta-final" className="bg-white text-[#111827]">
       <Container className="py-16 sm:py-20 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <Titulo>Antes de gastar dinheiro conquistando novos clientes, <Verde>aproveite aqueles que você já conquistou.</Verde></Titulo>
-          <p className="mt-6 text-lg text-[#111827]"><strong className="font-bold">{preco}</strong> <span className="text-[#4B5563]">· pagamento único</span></p>
+          <p className="mt-6 text-lg text-[#111827]">{precoDe && <><s className="text-[#4B5563]">{precoDe}</s>{" "}</>}<strong className="font-bold">{preco}</strong> <span className="text-[#4B5563]">· pagamento único</span></p>
           <div className="mt-6 flex justify-center">
             <BotaoCTA href={checkout} local="cta-final" texto="QUERO COMEÇAR AGORA" grande className="w-full sm:w-auto" />
           </div>

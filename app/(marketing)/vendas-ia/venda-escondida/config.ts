@@ -11,6 +11,10 @@ export const PRODUTO = {
 
 // Preço exibido. Se a oferta OFERTA_SLUG existir na plataforma, a página usa o preço cadastrado nela.
 export const PRECO_CENTAVOS = 4790;
+
+// Preço "de" da oferta de hoje (barra do topo com contagem até 23h59, oferta, CTA final e barra do
+// celular). 0 = sem preço "de" e sem barra de contagem.
+export const PRECO_DE_CENTAVOS = 19700;
 export const OFERTA_SLUG = "venda-escondida";
 
 // Checkout: por padrão, o checkout da própria plataforma (/comprar/<oferta>). Para usar um checkout

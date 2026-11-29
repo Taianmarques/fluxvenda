@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
 // enquanto a oferta principal (#oferta) ou o CTA final (#cta-final) estão na tela. A página
 // reserva espaço no fim (pb-24) para a barra não cobrir conteúdo.
 
-export function MobileStickyCTA({ href, preco }: { href: string; preco: string }) {
+export function MobileStickyCTA({ href, preco, precoDe }: { href: string; preco: string; precoDe: string }) {
   const [passouTopo, setPassouTopo] = useState(false);
   const [ofertaVisivel, setOfertaVisivel] = useState(false);
 
@@ -37,7 +37,7 @@ export function MobileStickyCTA({ href, preco }: { href: string; preco: string }
       <div className="flex items-center gap-3">
         <div className="flex-shrink-0 leading-tight">
           <p className="font-[family-name:var(--ve-titulo)] text-lg font-extrabold tracking-tight text-white">{preco}</p>
-          <p className="text-[11px] text-[#D1D5DB]">Pagamento único</p>
+          <p className="text-[11px] text-[#D1D5DB]">{precoDe ? <>de <s>{precoDe}</s></> : "Pagamento único"}</p>
         </div>
         <a
           href={href}

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { fontesVendaEscondida } from "@/app/fontes-venda-escondida";
-import { CHECKOUT_URL, OFERTA_SLUG, PRECO_CENTAVOS, PRODUTO, RASTREAMENTO } from "./config";
+import { CHECKOUT_URL, OFERTA_SLUG, PRECO_CENTAVOS, PRECO_DE_CENTAVOS, PRODUTO, RASTREAMENTO } from "./config";
+import { OfertaHojeBar } from "./OfertaHojeBar";
 import { MobileStickyCTA } from "./MobileStickyCTA";
 import { Rastreamento } from "./Rastreamento";
 import {
@@ -37,6 +38,8 @@ export default async function VendaEscondidaLanding() {
     .catch(() => null);
   const precoCentavos = oferta?.itens[0]?.precoCentavos ?? PRECO_CENTAVOS;
   const preco = brl(precoCentavos);
+  // "de" só aparece se for maior que o preço atual
+  const precoDe = PRECO_DE_CENTAVOS > precoCentavos ? brl(PRECO_DE_CENTAVOS).replace(",00", "") : "";
   const checkout = CHECKOUT_URL;
 
   return (
@@ -52,6 +55,8 @@ export default async function VendaEscondidaLanding() {
 
       <Rastreamento metaPixelId={RASTREAMENTO.metaPixelId} ga4Id={RASTREAMENTO.ga4Id} conteudo={{ nome: PRODUTO.nome, valor: precoCentavos / 100 }} />
 
+      {precoDe && <OfertaHojeBar precoDe={precoDe} preco={preco} href={checkout} />}
+
       <main>
         <HeroSection checkout={checkout} />
         <PainSection />
@@ -61,14 +66,14 @@ export default async function VendaEscondidaLanding() {
         <CaseStudySection />
         <DeliverablesSection />
         <ValueComparisonSection precoCentavos={precoCentavos} preco={preco} />
-        <OfferSection checkout={checkout} preco={preco} />
+        <OfferSection checkout={checkout} preco={preco} precoDe={precoDe} />
         <GuaranteeSection />
         <FAQSection preco={preco} />
-        <FinalCTASection checkout={checkout} preco={preco} />
+        <FinalCTASection checkout={checkout} preco={preco} precoDe={precoDe} />
       </main>
       <Footer />
 
-      <MobileStickyCTA href={checkout} preco={preco} />
+      <MobileStickyCTA href={checkout} preco={preco} precoDe={precoDe} />
     </div>
   );
 }
