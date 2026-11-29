@@ -81,7 +81,7 @@ export function HeroSection({ checkout, preTitulo, titulo, visual }: { checkout:
         <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,.88fr)] lg:gap-x-14 lg:gap-y-8">
           <div className="min-w-0">
             {preTitulo ? <p className="text-xl font-semibold leading-snug text-[#4ADE80] sm:text-2xl">{preTitulo}</p> : <Etiqueta escuro>Método de recuperação de vendas pelo WhatsApp</Etiqueta>}
-            <h1 className={`${fonteTitulo} mt-5 text-balance tracking-[-0.035em] text-white ${titulo ? "text-[2.05rem] leading-[1.08] min-[380px]:text-[2.25rem] sm:text-5xl lg:text-[3.4rem]" : "text-[2.6rem] leading-[1.02] min-[380px]:text-[2.9rem] sm:text-6xl lg:text-[4.5rem]"}`}>
+            <h1 className={`${fonteTitulo} mt-5 text-balance tracking-[-0.035em] text-white ${titulo ? "text-[2.3rem] leading-[1.05] min-[380px]:text-[2.55rem] sm:text-[3.4rem] lg:text-[4rem]" : "text-[2.6rem] leading-[1.02] min-[380px]:text-[2.9rem] sm:text-6xl lg:text-[4.5rem]"}`}>
               {titulo ?? <>Tem <span className="text-[#4ADE80]">dinheiro parado</span> no seu WhatsApp.</>}
             </h1>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#D1D5DB] sm:text-lg">

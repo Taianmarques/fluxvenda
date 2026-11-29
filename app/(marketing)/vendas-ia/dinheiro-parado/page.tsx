@@ -23,10 +23,10 @@ import { FluxoOportunidade } from "./FluxoOportunidade";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Venda Escondida · Aumente seu faturamento recuperando vendas esquecidas no WhatsApp",
+  title: "Venda Escondida · Recupere vendas esquecidas no WhatsApp em 3 passos simples",
   description: "Método R3: transforme orçamentos esquecidos, clientes que sumiram e negociações abandonadas em novas vendas pelo WhatsApp, sem gastar mais com anúncios.",
   openGraph: {
-    title: "Aumente seu faturamento sem gastar mais com anúncios, recuperando vendas esquecidas no WhatsApp",
+    title: "Recupere vendas esquecidas no WhatsApp em 3 passos simples",
     description: "Um plano de 7 dias que mostra quem abordar, o que mandar e como conduzir cada negociação pelo WhatsApp.",
   },
 };
@@ -68,7 +68,7 @@ export default async function DinheiroParadoLanding() {
           checkout={checkout}
           preTitulo="Mandou orçamento e o cliente sumiu?"
           visual={<FluxoOportunidade />}
-          titulo={<>Aumente seu faturamento sem gastar mais com anúncios, <span className="text-[#4ADE80]">recuperando vendas esquecidas no WhatsApp.</span></>}
+          titulo={<>Recupere vendas esquecidas no WhatsApp <span className="text-[#4ADE80]">em 3 passos simples.</span></>}
         />
         <NumerosFaixa />
         <PainSection checkout={checkout} />
