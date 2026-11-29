@@ -1,29 +1,29 @@
-import { Check, Coffee, Megaphone, MessageCircleX, Pizza, ShieldOff, UserX, X } from "lucide-react";
+import { Check, Coffee, Megaphone, Pizza, X } from "lucide-react";
 import { FolhaDoc, Planilha } from "../venda-escondida/Mockups";
 import { BotaoCTA, Container, Etiqueta, Secao, Titulo, Verde, fonteTitulo } from "../venda-escondida/secoes";
 
 // Seções exclusivas da 2ª landing do Venda Escondida (/vendas-ia/dinheiro-parado). As demais são
 // reaproveitadas da landing original (../venda-escondida/secoes.tsx).
 
-// Faixa de números logo abaixo da primeira dobra, no fundo escuro. Só números reais e
-// comprováveis: troque aqui quando houver dados de resultado (com a origem na legenda).
+// Faixa de números logo abaixo da primeira dobra, no fundo escuro. Números informados pela equipe:
+// manter a comprovação guardada (CDC art. 37 e revisão de anúncios da Meta).
 const NUMEROS: [string, string][] = [
-  ["70", "Mensagens prontas para WhatsApp"],
-  ["30", "Respostas para objeções"],
-  ["7 dias", "De plano de execução"],
-  ["R$ 0", "A mais em anúncios"],
+  ["+2.000", "Empresas que aplicaram o método"],
+  ["+R$ 50 milhões", "Em vendas recuperadas"],
 ];
 
 export function NumerosFaixa() {
   return (
-    <section aria-label="O que vem no Venda Escondida" className="border-t border-white/10 bg-[#0D1511] text-white">
-      <Container className="grid grid-cols-2 gap-x-4 gap-y-8 py-10 sm:py-12 md:grid-cols-4">
+    <section aria-label="Resultados do método" className="border-t border-white/10 bg-[#0D1511] text-white">
+      <Container className="py-10 sm:py-12">
+        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-y-8 sm:grid-cols-2 sm:gap-x-4">
         {NUMEROS.map(([n, t]) => (
           <div key={t} className="px-2 text-center">
             <p className={`${fonteTitulo} text-[2rem] leading-none tracking-[-0.03em] text-[#4ADE80] sm:text-5xl`}>{n}</p>
             <p className="mt-3 text-sm leading-snug text-white sm:text-base">{t}</p>
           </div>
         ))}
+        </div>
       </Container>
     </section>
   );
@@ -57,40 +57,6 @@ export function OQueMudouSection() {
             ))}
           </ul>
         </div>
-      </div>
-    </Secao>
-  );
-}
-
-// "O que é uma venda escondida" + mensagens que não parecem cobrança
-export function OQueESection() {
-  const naoE = [
-    { Icone: MessageCircleX, t: "Não é cobrar retorno", d: "Nada de “e aí, conseguiu ver?” toda semana." },
-    { Icone: UserX, t: "Não é insistir", d: "Ninguém recebe dez mensagens até bloquear você." },
-    { Icone: ShieldOff, t: "Não é dar desconto", d: "Baixar o preço é a última carta, não a primeira." },
-  ];
-  return (
-    <Secao fundo="cinza">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
-        <div>
-          <Etiqueta>O que é uma venda escondida</Etiqueta>
-          <Titulo className="mt-4">Mensagens que <Verde>não parecem cobrança.</Verde></Titulo>
-          <p className="mt-5 text-lg leading-relaxed text-[#111827]">
-            Uma venda escondida é uma negociação que parou no meio do caminho. Recuperá-la é <strong className="font-semibold">retomar a conversa pelo motivo certo</strong>: descobrir o que travou a compra e ajudar o cliente a decidir.
-          </p>
-          <p className="mt-4 text-lg leading-relaxed text-[#4B5563]">O cliente sente que você está ajudando, não pressionando.</p>
-        </div>
-        <ul className="divide-y divide-[#E5E7EB] border-y border-[#E5E7EB]">
-          {naoE.map(({ Icone, t, d }) => (
-            <li key={t} className="flex gap-4 py-5">
-              <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-white text-[#B91C1C] ring-1 ring-[#E5E7EB]"><Icone size={18} aria-hidden /></span>
-              <div>
-                <p className="text-lg font-semibold text-[#111827]">{t}</p>
-                <p className="mt-0.5 text-base text-[#4B5563]">{d}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
       </div>
     </Secao>
   );

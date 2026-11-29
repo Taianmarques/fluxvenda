@@ -10,7 +10,7 @@ import {
   Footer, GuaranteeSection, HeroSection, MethodR3Section, OfferSection, PainSection, ValueComparisonSection,
 } from "../venda-escondida/secoes";
 import {
-  BonusSection, EscolhasSection, FAQ_EXTRAS, MenosQueSection, NumerosFaixa, OQueESection, OQueMudouSection, PerguntaSimSection,
+  BonusSection, EscolhasSection, FAQ_EXTRAS, MenosQueSection, NumerosFaixa, OQueMudouSection, PerguntaSimSection,
   PorQueBaratoSection,
 } from "./secoes-novas";
 
@@ -77,7 +77,6 @@ export default async function DinheiroParadoLanding() {
         <NumerosFaixa />
         <PainSection checkout={checkout} />
         <OQueMudouSection />
-        <OQueESection />
         <DiagnosisSection checkout={checkout} />
         <MethodR3Section checkout={checkout} />
         <DemonstrationSection checkout={checkout} />
