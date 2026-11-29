@@ -43,9 +43,9 @@ export function MobileStickyCTA({ href, preco, precoDe }: { href: string; preco:
           href={href}
           data-ve-cta="barra-fixa"
           tabIndex={visivel ? 0 : -1}
-          className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#15803D] px-3 text-sm font-bold text-white hover:bg-[#166534]"
+          className="flex min-h-[48px] min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#15803D] px-3 text-center text-[13px] font-bold text-white hover:bg-[#166534] min-[380px]:text-sm"
         >
-          QUERO MINHAS VENDAS DE VOLTA <ArrowRight size={16} className="flex-shrink-0" />
+          RECUPERAR MINHAS VENDAS <ArrowRight size={16} className="hidden flex-shrink-0 min-[360px]:block" />
         </a>
       </div>
     </div>
