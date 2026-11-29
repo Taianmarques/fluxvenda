@@ -22,10 +22,10 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Venda Escondida · Mandou orçamento e o cliente sumiu?",
+  title: "Venda Escondida · Aumente seu faturamento recuperando vendas esquecidas no WhatsApp",
   description: "Método R3: transforme orçamentos esquecidos, clientes que sumiram e negociações abandonadas em novas vendas pelo WhatsApp, sem gastar mais com anúncios.",
   openGraph: {
-    title: "Tem dinheiro parado no seu WhatsApp",
+    title: "Aumente seu faturamento sem gastar mais com anúncios, recuperando vendas esquecidas no WhatsApp",
     description: "Um plano de 7 dias que mostra quem abordar, o que mandar e como conduzir cada negociação pelo WhatsApp.",
   },
 };
@@ -63,7 +63,11 @@ export default async function DinheiroParadoLanding() {
       {precoDe && <OfertaHojeBar precoDe={precoDe} preco={preco} href={checkout} />}
 
       <main>
-        <HeroSection checkout={checkout} preTitulo="Mandou orçamento e o cliente sumiu?" />
+        <HeroSection
+          checkout={checkout}
+          preTitulo="Mandou orçamento e o cliente sumiu?"
+          titulo={<>Aumente seu faturamento sem gastar mais com anúncios, <span className="text-[#4ADE80]">recuperando vendas esquecidas no WhatsApp.</span></>}
+        />
         <NumerosFaixa />
         <PainSection checkout={checkout} />
         <OQueMudouSection />

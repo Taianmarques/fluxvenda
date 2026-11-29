@@ -71,7 +71,7 @@ function SeloIlustrativo({ escuro = false }: { escuro?: boolean }) {
 
 // ── 01 · Hero ────────────────────────────────────────────────────────────────────────────────
 
-export function HeroSection({ checkout, preTitulo }: { checkout: string; preTitulo?: string }) {
+export function HeroSection({ checkout, preTitulo, titulo }: { checkout: string; preTitulo?: string; titulo?: ReactNode }) {
   return (
     <section id="topo" className="relative overflow-hidden bg-[#0D1511] text-white">
       <div aria-hidden className="pointer-events-none absolute right-[-10rem] top-[-12rem] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(closest-side,rgba(74,222,128,.10),transparent)]" />
@@ -81,8 +81,8 @@ export function HeroSection({ checkout, preTitulo }: { checkout: string; preTitu
         <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,.88fr)] lg:gap-x-14 lg:gap-y-8">
           <div className="min-w-0">
             {preTitulo ? <p className="text-xl font-semibold leading-snug text-[#4ADE80] sm:text-2xl">{preTitulo}</p> : <Etiqueta escuro>Método de recuperação de vendas pelo WhatsApp</Etiqueta>}
-            <h1 className={`${fonteTitulo} mt-5 text-balance text-[2.6rem] leading-[1.02] tracking-[-0.035em] text-white min-[380px]:text-[2.9rem] sm:text-6xl lg:text-[4.5rem]`}>
-              Tem <span className="text-[#4ADE80]">dinheiro parado</span> no seu WhatsApp.
+            <h1 className={`${fonteTitulo} mt-5 text-balance tracking-[-0.035em] text-white ${titulo ? "text-[2.05rem] leading-[1.08] min-[380px]:text-[2.25rem] sm:text-5xl lg:text-[3.4rem]" : "text-[2.6rem] leading-[1.02] min-[380px]:text-[2.9rem] sm:text-6xl lg:text-[4.5rem]"}`}>
+              {titulo ?? <>Tem <span className="text-[#4ADE80]">dinheiro parado</span> no seu WhatsApp.</>}
             </h1>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#D1D5DB] sm:text-lg">
               Descubra como transformar orçamentos esquecidos, clientes que sumiram e negociações abandonadas em novas oportunidades de faturamento, <strong className="font-semibold text-white">sem gastar mais dinheiro com anúncios.</strong>
