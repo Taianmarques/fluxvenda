@@ -133,8 +133,10 @@ function OfertaEditor({ oferta, produtos }: { oferta: Oferta; produtos: Produto[
                 </div>
                 <button onClick={() => setItens(v => v.filter((_, j) => j !== idx))} className="text-xs text-red-400 hover:text-red-300 px-2">Remover</button>
               </div>
-              {it.papel !== "PRINCIPAL" && (
+              {it.papel !== "PRINCIPAL" ? (
                 <input value={it.chamada} onChange={e => setItens(v => v.map((x, j) => j === idx ? { ...x, chamada: e.target.value } : x))} placeholder="Texto do convite (ex: Leve também o Analisador e descubra...)" className={`${input} w-full`} />
+              ) : (
+                <input value={it.chamada} onChange={e => setItens(v => v.map((x, j) => j === idx ? { ...x, chamada: e.target.value } : x))} placeholder="Título no checkout (opcional — vazio mostra o nome do produto)" aria-label="Título no checkout" className={`${input} w-full`} />
               )}
             </div>
           );
