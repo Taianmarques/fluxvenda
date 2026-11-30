@@ -42,3 +42,6 @@ next-env.d.ts
 
 # prisma generated client
 /app/generated
+
+# Material dos infoprodutos (PDFs, planilhas…): vai para o servidor por scp, nunca para o git
+conteudo/

@@ -62,7 +62,8 @@ export default async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // /api/mcp fica de fora: tem autenticação própria, e o proxy cortaria corpos acima de 10 MB
-    "/((?!_next|api/mcp|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    // .mjs: worker do leitor de PDF (public/pdfjs)
+    "/((?!_next|api/mcp|[^?]*\\.(?:html?|css|m?js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
     "/api/((?!mcp(?:/|$)).*)",
     "/trpc(.*)",
   ],

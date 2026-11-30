@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle, Clock, Copy, MessageSquareText, PlayCircle, Terminal, Video,
+  ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle, Clock, Copy, Download, MessageSquareText, PlayCircle, ShieldCheck, Terminal, Video,
 } from "lucide-react";
 import type { AulaCurso, ComandoCurso, ModuloCurso } from "@/lib/curso";
 
@@ -96,7 +96,7 @@ export function CursoClient({ produto, modulos, concluidasIniciais, aulaInicial,
   concluidasIniciais: string[];
   aulaInicial: string | null;
   // Ferramentas próprias do produto (ex.: Biblioteca de Mensagens R3 do Venda Escondida)
-  atalhos?: { titulo: string; descricao: string; href: string }[];
+  atalhos?: { titulo: string; descricao: string; href: string; icone?: "manual" | "mensagens" | "objecoes"; secundario?: { rotulo: string; href: string } }[];
 }) {
   const aulas: AulaComModulo[] = useMemo(
     () => modulos.flatMap(m => m.aulas.map(a => ({ ...a, modulo: m }))).map((a, indice) => ({ ...a, indice })),
@@ -189,17 +189,23 @@ export function CursoClient({ produto, modulos, concluidasIniciais, aulaInicial,
         </section>
 
         {atalhos.length > 0 && (
-          <section className="grid gap-3 sm:grid-cols-2">
-            {atalhos.map(a => (
-              <Link key={a.href} href={a.href} className={`${cartao} group flex items-center gap-4 p-4 md:p-5 hover:border-indigo-300`}>
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700"><MessageSquareText size={20} /></span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold text-slate-900">{a.titulo}</span>
-                  <span className="mt-0.5 block text-sm text-slate-500">{a.descricao}</span>
-                </span>
-                <ArrowRight size={18} className="flex-shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            ))}
+          <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {atalhos.map(a => {
+              const Icone = a.icone === "manual" ? BookOpen : a.icone === "objecoes" ? ShieldCheck : MessageSquareText;
+              return (
+                <div key={a.href} className={`${cartao} group relative flex items-center gap-4 p-4 md:p-5 hover:border-indigo-300`}>
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700"><Icone size={20} /></span>
+                  <span className="min-w-0 flex-1">
+                    <Link href={a.href} className="block font-semibold text-slate-900 after:absolute after:inset-0 after:content-['']">{a.titulo}</Link>
+                    <span className="mt-0.5 block text-sm text-slate-500">{a.descricao}</span>
+                    {a.secundario && (
+                      <a href={a.secundario.href} className="relative z-10 mt-1.5 inline-flex items-center gap-1 text-sm font-medium text-indigo-700 hover:underline"><Download size={14} /> {a.secundario.rotulo}</a>
+                    )}
+                  </span>
+                  <ArrowRight size={18} className="flex-shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+                </div>
+              );
+            })}
           </section>
         )}
 

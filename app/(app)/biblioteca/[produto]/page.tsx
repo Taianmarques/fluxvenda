@@ -65,7 +65,7 @@ export default async function ProdutoPage({ params, searchParams }: { params: Pr
         modulos={modulos}
         concluidasIniciais={concluidas}
         aulaInicial={typeof sp.aula === "string" ? sp.aula : null}
-        atalhos={slug === "venda-escondida" ? [{ titulo: "Biblioteca de Mensagens R3", descricao: "70 mensagens prontas em 6 situações: escolha, personalize e envie pelo WhatsApp.", href: `/biblioteca/${slug}/mensagens` }, { titulo: "Arsenal R3", descricao: "120 respostas prontas para 6 objeções, em 4 estilos de conversa.", href: `/biblioteca/${slug}/objecoes` }] : []}
+        atalhos={slug === "venda-escondida" ? [{ titulo: "Manual Venda Escondida", descricao: "O passo a passo completo do Método R3. Leia online, no celular ou no computador.", href: `/biblioteca/${slug}/leitor/manual`, icone: "manual", secundario: { rotulo: "Baixar PDF", href: `/api/biblioteca/${slug}/arquivos/manual?download=1` } }, { titulo: "Biblioteca de Mensagens R3", icone: "mensagens", descricao: "70 mensagens prontas em 6 situações: escolha, personalize e envie pelo WhatsApp.", href: `/biblioteca/${slug}/mensagens` }, { titulo: "Arsenal R3", icone: "objecoes", descricao: "120 respostas prontas para 6 objeções, em 4 estilos de conversa.", href: `/biblioteca/${slug}/objecoes` }] : []}
       />
     );
   }
