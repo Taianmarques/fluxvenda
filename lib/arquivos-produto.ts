@@ -13,7 +13,7 @@ export type ArquivoProduto = {
   titulo: string;
   descricao: string;
   nomeDownload: string; // nome com que o arquivo é baixado
-  tipo: "pdf";
+  tipo: "pdf" | "planilha";
   paginas?: number;
 };
 
@@ -28,6 +28,14 @@ export const ARQUIVOS_PRODUTO: Record<string, ArquivoProduto[]> = {
       tipo: "pdf",
       paginas: 19,
     },
+    {
+      id: "mapa",
+      arquivo: "mapa-do-dinheiro-escondido.xlsx",
+      titulo: "Planilha Mapa do Dinheiro Escondido",
+      descricao: "Liste suas oportunidades, some os valores e veja por onde começar. Abra no Excel ou no Google Planilhas.",
+      nomeDownload: "Mapa do Dinheiro Escondido - Metodo R3.xlsx",
+      tipo: "planilha",
+    },
   ],
 };
 
@@ -38,3 +46,8 @@ export function arquivoDoProduto(slug: string, id: string) {
 export function caminhoArquivo(slug: string, a: ArquivoProduto) {
   return path.join(MEDIA_DIR, "infoprodutos", slug, a.arquivo);
 }
+
+export const MIME_ARQUIVO: Record<ArquivoProduto["tipo"], string> = {
+  pdf: "application/pdf",
+  planilha: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+};
