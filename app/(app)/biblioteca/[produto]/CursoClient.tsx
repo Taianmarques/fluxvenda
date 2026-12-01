@@ -103,6 +103,8 @@ export function CursoClient({ produto, modulos, concluidasIniciais, aulaInicial,
     [modulos],
   );
   const totalComandos = modulos.reduce((s, m) => s + m.comandos.length, 0);
+  // Produto só com ferramentas (atalhos) e ainda sem aulas nem comandos: esconde a área do curso
+  const semConteudoCurso = aulas.length === 0 && totalComandos === 0 && atalhos.length > 0;
   const [concluidas, setConcluidas] = useState(() => new Set(concluidasIniciais));
   const [vista, setVista] = useState<"aula" | "comandos">(aulas.length ? "aula" : "comandos");
   const [atualId, setAtualId] = useState<string | null>(() => {
@@ -213,7 +215,7 @@ export function CursoClient({ produto, modulos, concluidasIniciais, aulaInicial,
           </section>
         )}
 
-        <div ref={topoRef} className="scroll-mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div ref={topoRef} className={`scroll-mt-4 ${semConteudoCurso ? "hidden" : "grid"} gap-5 lg:grid-cols-[minmax(0,1fr)_340px]`}>
           {/* Principal */}
           <main className="min-w-0 space-y-5">
             {vista === "aula" && atual ? (
@@ -251,7 +253,7 @@ export function CursoClient({ produto, modulos, concluidasIniciais, aulaInicial,
                   </section>
                 )}
               </>
-            ) : (
+            ) : totalComandos > 0 ? (
               <section className="space-y-6">
                 <div>
                   <h2 className="text-xl font-bold">Comandos prontos</h2>
@@ -265,7 +267,7 @@ export function CursoClient({ produto, modulos, concluidasIniciais, aulaInicial,
                   </div>
                 ))}
               </section>
-            )}
+            ) : null}
           </main>
 
           {/* Lista de módulos e aulas */}
