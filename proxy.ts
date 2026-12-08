@@ -10,6 +10,7 @@ const PUBLIC_ROUTES: RegExp[] = [
   /^\/$/,
   /^\/produtos(\/.*)?$/,          // landing pages de CRM e Plataforma — públicas, sem login
   /^\/vendas-ia(\/.*)?$/,          // landings de vendas do Vendas IA (100 prompts / 100 ferramentas)
+  /^\/links\/?$/,                  // link da bio do Instagram
   /^\/sign-in(\/.*)?$/,
   /^\/sign-up(\/.*)?$/,
   /^\/esqueci-senha(\/.*)?$/,
