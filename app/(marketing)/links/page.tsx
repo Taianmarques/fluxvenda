@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, MessageCircle, Workflow } from "lucide-react";
+import { ArrowUpRight, GraduationCap, Lightbulb, MessageCircle, ScanSearch, Users, Workflow } from "lucide-react";
 
 // Link da bio do Instagram (/links): perfil pessoal + produtos + serviços, cada um levando para a
 // sua landing. Tudo editável nas constantes abaixo. Todo link sai com UTM de Instagram/bio, que as
-// landings repassam ao checkout. Seção de serviços aparece quando SERVICOS tiver itens.
+// landings repassam ao checkout. Serviços em cartões compactos (ícone + título).
 
 const PERFIL = {
   nome: "Taian Marques",
@@ -26,7 +26,7 @@ type Item = {
 const PRODUTOS: Item[] = [
   {
     titulo: "Venda Escondida",
-    descricao: "Recupere vendas esquecidas no WhatsApp em 3 passos, sem gastar mais com anúncios.",
+    descricao: "Recupere vendas esquecidas no WhatsApp, sem gastar mais com anúncios.",
     href: "/vendas-ia/dinheiro-parado",
     cor: "#4ADE80",
     Icone: MessageCircle,
@@ -42,8 +42,17 @@ const PRODUTOS: Item[] = [
   },
 ];
 
-// Serviços realizados — preencher quando houver a lista (cada um com a sua landing)
-const SERVICOS: Item[] = [];
+// Serviços realizados (cartão compacto: ícone, título e descrição curta). href vazio = landing ainda não criada:
+// o cartão aparece com "Em breve" e não é clicável.
+type Servico = { titulo: string; descricao: string; href: string; Icone: typeof MessageCircle };
+const COR_SERVICOS = "#60A5FA";
+const SERVICOS: Servico[] = [
+  { titulo: "Diagnóstico comercial", descricao: "Um raio-x das suas vendas: onde estão as perdas e o que ajustar primeiro.", href: "", Icone: ScanSearch },
+  { titulo: "Estruturação de processos comerciais", descricao: "Funil, rotina e indicadores para a sua equipe vender com método.", href: "", Icone: Workflow },
+  { titulo: "Treinamento Claude para empresários", descricao: "Use o Claude no dia a dia do negócio para analisar, escrever e decidir mais rápido.", href: "", Icone: GraduationCap },
+  { titulo: "Treinamento de IA para equipes", descricao: "Sua equipe usando IA no atendimento, na prospecção e no pós-venda.", href: "", Icone: Users },
+  { titulo: "Consultoria estratégica para implementar IA no seu negócio", descricao: "Plano e acompanhamento para colocar a IA para trabalhar na sua empresa.", href: "", Icone: Lightbulb },
+];
 
 export const metadata: Metadata = {
   title: `${PERFIL.nome} · Links`,
@@ -83,6 +92,33 @@ function Cartao({ item }: { item: Item }) {
   );
 }
 
+// Cartão compacto dos serviços: ícone + título (com "Em breve" enquanto não há landing)
+function CartaoServico({ s }: { s: Servico }) {
+  const { Icone } = s;
+  const conteudo = (
+    <>
+      <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: `${COR_SERVICOS}1A`, color: COR_SERVICOS }}>
+        <Icone size={19} aria-hidden />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] font-semibold leading-snug text-[#FFFFFF]">{s.titulo}</span>
+        <span className="mt-0.5 block text-[13px] leading-snug text-[#D1D5DB]">{s.descricao}</span>
+      </span>
+      {s.href
+        ? <ArrowUpRight size={18} aria-hidden className="flex-shrink-0 text-[#9CA3AF] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FFFFFF] motion-reduce:transition-none" />
+        : <span className="flex-shrink-0 rounded-full bg-[#FFFFFF]/[.06] px-2 py-0.5 text-[11px] font-medium text-[#9CA3AF]">Em breve</span>}
+    </>
+  );
+  const classe = "group flex min-h-[60px] items-center gap-3 rounded-xl border border-[#FFFFFF]/10 bg-[#FFFFFF]/[.04] px-3 py-2.5";
+  return (
+    <li>
+      {s.href
+        ? <a href={comUtm(s.href)} className={`${classe} transition-colors hover:bg-[#FFFFFF]/[.07]`}>{conteudo}</a>
+        : <div className={classe} aria-disabled="true">{conteudo}</div>}
+    </li>
+  );
+}
+
 function Secao({ titulo, itens }: { titulo: string; itens: Item[] }) {
   if (itens.length === 0) return null;
   return (
@@ -116,7 +152,12 @@ export default function LinksPage() {
         </header>
 
         <Secao titulo="Produtos" itens={PRODUTOS} />
-        <Secao titulo="Serviços" itens={SERVICOS} />
+        {SERVICOS.length > 0 && (
+          <section aria-labelledby="sec-servicos" className="mt-8">
+            <h2 id="sec-servicos" className="px-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#9CA3AF]">Serviços</h2>
+            <ul className="mt-3 space-y-2.5">{SERVICOS.map(s => <CartaoServico key={s.titulo} s={s} />)}</ul>
+          </section>
+        )}
 
         <footer className="mt-12 text-center text-xs text-[#6B7280]">© {new Date().getFullYear()} {PERFIL.nome}</footer>
       </div>
