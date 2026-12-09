@@ -14,6 +14,7 @@ const PUBLIC_ROUTES: RegExp[] = [
   /^\/ia-para-empresarios\/?$/,    // landing do programa IA para Empresários
   /^\/ia-para-equipes\/?$/,        // landing do treinamento IA para Equipes
   /^\/maquina-de-vendas\/?$/,      // landing da Máquina de Vendas (estruturação comercial)
+  /^\/implantacao-ia\/?$/,         // landing da Implantação de IA para Empresas
   /^\/sign-in(\/.*)?$/,
   /^\/sign-up(\/.*)?$/,
   /^\/esqueci-senha(\/.*)?$/,

@@ -35,7 +35,7 @@ const PRINCIPAIS: Item[] = [
   {
     titulo: "Implantação de IA para Empresas",
     descricao: "Implemente inteligência artificial nos setores da sua empresa para automatizar processos, reduzir custos operacionais, aumentar a produtividade e melhorar os resultados.",
-    href: "", Icone: Bot, destaque: true,
+    href: "/implantacao-ia", Icone: Bot, destaque: true,
   },
 ];
 
