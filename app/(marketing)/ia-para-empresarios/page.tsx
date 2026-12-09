@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import {
-  ArrowRight, Check, Compass, Megaphone, Settings2, TrendingUp, Users, Wallet,
+  ArrowRight, Bot, Check, Compass, Megaphone, Plug, Settings2, Sparkles, TrendingUp, Users, Wallet,
 } from "lucide-react";
 import { fontesVendaEscondida } from "@/app/fontes-venda-escondida";
 
@@ -11,14 +11,14 @@ import { fontesVendaEscondida } from "@/app/fontes-venda-escondida";
 // INSCRICAO_HREF: destino do botão da oferta (checkout, formulário ou WhatsApp). Vazio = botão
 // aparece com "Inscrições em breve" e não é clicável. Os outros botões da página levam à oferta.
 const INSCRICAO_HREF = "";
-const PRECO = "R$ 497";
+const PRECO = "R$ 1.497,00";
 
 export const metadata: Metadata = {
   title: "IA para Empresários · Taian Marques",
   description: "Aprenda a utilizar IA para aumentar vendas, reduzir custos, automatizar processos e tomar melhores decisões empresariais.",
   openGraph: {
     title: "IA para Empresários",
-    description: "Transforme a inteligência artificial em vantagem competitiva para sua empresa.",
+    description: "Aprenda a usar a inteligência artificial como vantagem competitiva para sua empresa.",
     images: [{ url: "/ia-para-empresarios/foto.webp", width: 760, height: 1000, alt: "Taian Marques" }],
   },
 };
@@ -57,6 +57,12 @@ function Botao({ texto, href = "#oferta", grande = false, className = "" }: { te
     </a>
   );
 }
+
+const RECURSOS = [
+  { Icone: Bot, nome: "Agentes de IA", rotulo: "Agente", subtitulo: "Seus assistentes digitais", texto: "Crie agentes especializados em vendas, marketing, financeiro e gestão, capazes de executar tarefas e analisar informações.", papel: "executa" },
+  { Icone: Sparkles, nome: "Skills", rotulo: "Skill", subtitulo: "Ensine a IA a trabalhar como sua empresa", texto: "Transforme seus métodos, processos e conhecimentos em habilidades reutilizáveis pela inteligência artificial.", papel: "orienta" },
+  { Icone: Plug, nome: "MCP", rotulo: "MCP", subtitulo: "Conecte a IA aos sistemas da sua empresa", texto: "Integre a inteligência artificial a ferramentas, plataformas, documentos e fontes de dados compatíveis.", papel: "conecta" },
+];
 
 const AREAS = [
   { Icone: TrendingUp, titulo: "Comercial", texto: "Análise de vendas, identificação de oportunidades, follow-up, negociação e recuperação de clientes." },
@@ -114,13 +120,13 @@ export default function IaParaEmpresariosPage() {
       <header className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[40rem] bg-[radial-gradient(ellipse_60%_55%_at_50%_0%,rgba(194,65,12,.3),transparent_70%)]" />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(251,146,60,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(251,146,60,.045)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_15%,transparent_65%)]" />
-        <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 md:pb-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,.75fr)]">
+        <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 md:pb-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:gap-6">
           <div className="text-center lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/40 bg-[#F97316]/[.08] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#FB923C]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FB923C]" aria-hidden /> IA para Empresários
             </span>
             <h1 className={`${tituloFonte} mt-5 text-balance text-[2.1rem] leading-[1.06] sm:text-5xl lg:text-[3.4rem]`}>
-              Transforme a inteligência artificial em <Laranja>vantagem competitiva</Laranja> para sua empresa.
+              Aprenda a usar a inteligência artificial como <Laranja>vantagem competitiva</Laranja> para sua empresa.
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-[#D6D3D1] sm:text-lg lg:mx-0">
               Aprenda a utilizar IA para aumentar vendas, reduzir custos, automatizar processos e tomar melhores decisões empresariais.
@@ -130,8 +136,8 @@ export default function IaParaEmpresariosPage() {
               <p className="text-sm text-[#A8A29E]">Sem programação. Sem conhecimento técnico. Foco em resultados reais.</p>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-[300px] lg:max-w-none">
-            <div aria-hidden className="absolute inset-6 rounded-full bg-[radial-gradient(closest-side,rgba(249,115,22,.35),transparent)] blur-2xl" />
+          <div className="relative mx-auto w-full max-w-[380px] lg:max-w-none lg:scale-[1.12] lg:origin-top">
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_closest-side_at_50%_45%,#0C0907_62%,transparent_100%)]" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/ia-para-empresarios/foto.webp"
@@ -139,7 +145,7 @@ export default function IaParaEmpresariosPage() {
               width={760}
               height={1000}
               fetchPriority="high"
-              className="relative h-auto w-full [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_70%,transparent),linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
+              className="relative h-auto w-full mix-blend-lighten [mask-image:radial-gradient(ellipse_closest-side_at_50%_45%,black_62%,transparent_100%)]"
             />
           </div>
         </div>
@@ -156,6 +162,36 @@ export default function IaParaEmpresariosPage() {
           <p className={`${tituloFonte} mt-8 border-l-2 border-[#F97316] pl-4 text-xl leading-snug text-[#FAFAF9] sm:text-2xl`}>
             O problema não é a falta de ferramentas. É não saber onde e como aplicá-las.
           </p>
+        </div>
+      </Secao>
+
+      {/* 02b — Recursos: agentes, skills e MCP */}
+      <Secao>
+        <div className="mx-auto max-w-3xl text-center">
+          <Titulo>Pare de apenas conversar com a IA. <Laranja>Comece a trabalhar com ela.</Laranja></Titulo>
+          <p className="mt-5 text-lg leading-relaxed text-[#D6D3D1]">Conheça três recursos que permitem transformar a inteligência artificial em uma aliada da gestão empresarial.</p>
+        </div>
+        <ul className="mt-12 grid gap-4 md:grid-cols-3">
+          {RECURSOS.map(({ Icone, nome, subtitulo, texto }) => (
+            <li key={nome} className="flex flex-col rounded-2xl border border-[#F97316]/30 bg-[linear-gradient(180deg,rgba(124,45,18,.28),rgba(28,16,10,.55))] p-6 shadow-[0_0_40px_-16px_rgba(249,115,22,.45)]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#F97316]/40 bg-[#F97316]/[.12] text-[#FB923C]"><Icone size={22} aria-hidden /></span>
+              <h3 className={`${tituloFonte} mt-5 text-2xl text-[#FAFAF9]`}>{nome}</h3>
+              <p className="mt-1 text-[15px] font-semibold text-[#FB923C]">{subtitulo}</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#D6D3D1]">{texto}</p>
+            </li>
+          ))}
+        </ul>
+        {/* Como se complementam */}
+        <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-[#FFFFFF]/[.08] bg-[#FFFFFF]/[.025] p-5 text-center sm:p-6">
+          <div aria-hidden className="flex flex-wrap items-center justify-center gap-2 text-sm font-semibold">
+            {RECURSOS.map((r, i) => (
+              <span key={r.nome} className="inline-flex items-center gap-2">
+                {i > 0 && <span className="text-[#57534E]">+</span>}
+                <span className="rounded-full border border-[#F97316]/40 bg-[#F97316]/[.08] px-3 py-1 text-[#FB923C]">{r.rotulo} {r.papel}</span>
+              </span>
+            ))}
+          </div>
+          <p className="mt-4 text-[17px] leading-relaxed text-[#FAFAF9]">Esses três recursos são complementares: o agente executa, a Skill orienta como executar e o MCP conecta a ferramentas e informações externas.</p>
         </div>
       </Secao>
 
@@ -269,7 +305,7 @@ export default function IaParaEmpresariosPage() {
             </ul>
             <div className="mt-8 border-t border-[#FFFFFF]/10 pt-7">
               <p className="text-sm text-[#A8A29E]">Investimento para a primeira turma</p>
-              <p className={`${tituloFonte} mt-1 text-5xl text-[#FAFAF9] sm:text-6xl`}>{PRECO}</p>
+              <p className={`${tituloFonte} mt-1 whitespace-nowrap text-[2.5rem] text-[#FAFAF9] min-[380px]:text-5xl sm:text-6xl`}>{PRECO}</p>
               {INSCRICAO_HREF ? (
                 <Botao texto="QUERO PARTICIPAR DO PROGRAMA" href={INSCRICAO_HREF} grande className="mt-7 w-full" />
               ) : (
