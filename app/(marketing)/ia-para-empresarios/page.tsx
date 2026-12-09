@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "IA para Empresários",
     description: "Transforme a inteligência artificial em vantagem competitiva para sua empresa.",
-    images: [{ url: "/links/avatar.webp", width: 320, height: 320, alt: "Taian Marques" }],
+    images: [{ url: "/ia-para-empresarios/foto.webp", width: 760, height: 1000, alt: "Taian Marques" }],
   },
 };
 
@@ -136,10 +136,10 @@ export default function IaParaEmpresariosPage() {
             <img
               src="/ia-para-empresarios/foto.webp"
               alt="Taian Marques"
-              width={620}
-              height={854}
+              width={760}
+              height={1000}
               fetchPriority="high"
-              className="relative h-auto w-full [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,black_70%,transparent),linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
+              className="relative h-auto w-full [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_70%,transparent),linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
             />
           </div>
         </div>
@@ -238,7 +238,7 @@ export default function IaParaEmpresariosPage() {
           <div className="relative mx-auto w-full max-w-[280px]">
             <div aria-hidden className="absolute inset-4 rounded-full bg-[radial-gradient(closest-side,rgba(249,115,22,.3),transparent)] blur-2xl" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/links/avatar.webp" alt="Taian Marques" width={320} height={320} loading="lazy" decoding="async" className="relative aspect-square w-full rounded-3xl object-cover ring-1 ring-[#F97316]/40" />
+            <img src="/ia-para-empresarios/especialista.webp" alt="Taian Marques" width={640} height={780} loading="lazy" decoding="async" className="relative aspect-[640/780] w-full rounded-3xl object-cover ring-1 ring-[#F97316]/40" />
           </div>
           <div>
             <Etiqueta>Sobre o especialista</Etiqueta>
