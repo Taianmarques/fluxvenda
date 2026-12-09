@@ -8,9 +8,12 @@ import { fontesVendaEscondida } from "@/app/fontes-venda-escondida";
 // Landing do programa "IA para Empresários" (/ia-para-empresarios). Mesmo visual da página de
 // links da bio: escuro quente com destaque cobre/laranja. Textos enviados pelo Taian.
 //
-// INSCRICAO_HREF: destino do botão da oferta (checkout, formulário ou WhatsApp). Vazio = botão
-// aparece com "Inscrições em breve" e não é clicável. Os outros botões da página levam à oferta.
-const INSCRICAO_HREF = "";
+// INSCRICAO_HREF: destino de todos os botões da página. Por enquanto, WhatsApp do Taian com uma
+// mensagem pronta (para saber que o contato veio desta página). Vazio = o botão da oferta aparece
+// com "Inscrições em breve" e os demais levam até a oferta.
+const WHATSAPP = "5584986374049";
+const MENSAGEM_WHATSAPP = "Olá, Taian! Vi a página do programa IA para Empresários e quero saber mais.";
+const INSCRICAO_HREF = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}`;
 const PRECO = "R$ 1.497,00";
 
 export const metadata: Metadata = {
@@ -47,10 +50,11 @@ function Secao({ id, children, className = "" }: { id?: string; children: ReactN
   );
 }
 
-function Botao({ texto, href = "#oferta", grande = false, className = "" }: { texto: string; href?: string; grande?: boolean; className?: string }) {
+function Botao({ texto, href = INSCRICAO_HREF || "#oferta", grande = false, className = "" }: { texto: string; href?: string; grande?: boolean; className?: string }) {
   return (
     <a
       href={href}
+      {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={`group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#F97316] text-center font-bold text-[#1C0F07] shadow-[0_12px_40px_-12px_rgba(249,115,22,.7)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#FB923C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FB923C] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${grande ? "px-7 py-4 text-base sm:text-lg" : "px-6 py-3.5 text-[15px]"} ${className}`}
     >
       {texto} <ArrowRight size={grande ? 20 : 18} aria-hidden className="flex-shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
