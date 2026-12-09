@@ -46,7 +46,7 @@ const WORKSHOPS = {
     {
       titulo: "IA para empresários",
       descricao: "Aprenda a utilizar a inteligência artificial para tomar melhores decisões, reduzir custos, aumentar vendas e acelerar o crescimento do seu negócio.",
-      href: "", Icone: Briefcase, cta: "Conhecer o programa",
+      href: "/ia-para-empresarios", Icone: Briefcase, cta: "Conhecer o programa",
     },
     {
       titulo: "IA para equipes",
