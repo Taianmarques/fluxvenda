@@ -212,7 +212,7 @@ export default function IaParaEmpresariosPage() {
       {/* 04 — Método */}
       <Secao>
         <div className="mx-auto max-w-3xl text-center">
-          <Etiqueta>Método ZERO</Etiqueta>
+          <Etiqueta>Método IA na Prática</Etiqueta>
           <Titulo className="mt-4">Da inteligência artificial à <Laranja>inteligência empresarial.</Laranja></Titulo>
         </div>
         <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
