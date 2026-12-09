@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: "Capacite seus colaboradores para utilizar IA nas atividades do dia a dia, reduzir tarefas manuais, otimizar processos e entregar melhores resultados.",
   openGraph: {
     title: "IA para Equipes · Treinamento corporativo",
-    description: "Transforme sua equipe em uma equipe de alta produtividade com inteligência artificial.",
+    description: "Multiplique a produtividade dos seus colaboradores com inteligência artificial.",
     images: [{ url: "/ia-para-equipes/foto.webp", width: 760, height: 1000, alt: "Taian Marques" }],
   },
 };
@@ -88,7 +88,7 @@ export default function IaParaEquipesPage() {
           <div className="text-center lg:text-left">
             <Selo>Treinamento corporativo</Selo>
             <h1 className={`${tituloFonte} mt-5 text-balance text-[2.05rem] leading-[1.07] sm:text-5xl lg:text-[3.2rem]`}>
-              Transforme sua equipe em uma equipe de <Laranja>alta produtividade</Laranja> com inteligência artificial.
+              Multiplique <Laranja>a produtividade dos seus colaboradores</Laranja> com inteligência artificial.
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-[#D6D3D1] sm:text-lg lg:mx-0">
               Capacite seus colaboradores para utilizar IA nas atividades do dia a dia, reduzir tarefas manuais, otimizar processos e entregar melhores resultados.
