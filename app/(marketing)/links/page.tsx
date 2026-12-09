@@ -42,9 +42,6 @@ const PRINCIPAIS: Item[] = [
 // Bloco separado: workshops e treinamentos
 const WORKSHOPS = {
   titulo: "Workshops e treinamentos",
-  descricao: "Aprenda na prática a aplicar inteligência artificial, estratégias comerciais e automações para aumentar vendas e produtividade.",
-  cta: "Ver treinamentos",
-  href: "",
   itens: [
     {
       titulo: "IA para empresários",
@@ -174,24 +171,11 @@ export default function LinksPage() {
 
         {/* Workshops e treinamentos */}
         <section aria-labelledby="sec-workshops" className="mt-10 rounded-3xl border border-[#FFFFFF]/[.08] bg-[#FFFFFF]/[.02] p-4">
-          <div className="flex items-start gap-3 px-1 pt-1">
+          <div className="flex items-center gap-3 px-1 pt-1">
             <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-[#F97316]/40 bg-[#F97316]/[.12] text-[#FB923C]">
               <GraduationCap size={19} aria-hidden />
             </span>
-            <div className="min-w-0">
-              <h2 id="sec-workshops" className="text-lg font-bold leading-snug text-[#FAFAF9]">{WORKSHOPS.titulo}</h2>
-              <p className="mt-1 text-sm leading-snug text-[#A8A29E]">{WORKSHOPS.descricao}</p>
-              {WORKSHOPS.href ? (
-                <a href={comUtm(WORKSHOPS.href)} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#F97316] px-4 py-2 text-sm font-semibold text-[#1C0F07] hover:bg-[#FB923C]">
-                  {WORKSHOPS.cta} <ArrowRight size={15} aria-hidden />
-                </a>
-              ) : (
-                <span className="mt-3 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F97316]/25 px-4 py-2 text-sm font-semibold text-[#FED7AA]">{WORKSHOPS.cta} <ArrowRight size={15} aria-hidden /></span>
-                  <span className="text-[11px] font-medium text-[#78716C]">Em breve</span>
-                </span>
-              )}
-            </div>
+            <h2 id="sec-workshops" className="min-w-0 text-lg font-bold leading-snug text-[#FAFAF9]">{WORKSHOPS.titulo}</h2>
           </div>
           <ul className="mt-4 space-y-3">{WORKSHOPS.itens.map(i => <Cartao key={i.titulo} item={i} />)}</ul>
         </section>
