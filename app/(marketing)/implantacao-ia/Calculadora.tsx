@@ -2,8 +2,8 @@
 
 import { useId, useState } from "react";
 
-// Calculadora de desperdício operacional: colaboradores × horas/dia × 22 dias úteis = horas mensais em
-// tarefas repetitivas; × redução = horas recuperadas; × custo da hora = capacidade produtiva recuperada.
+// Calculadora de produtividade: colaboradores × horas/dia × 22 dias úteis = horas mensais em tarefas
+// repetitivas; × redução = horas recuperadas; × custo da hora = capacidade produtiva recuperada.
 
 const DIAS_UTEIS = 22;
 const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
@@ -64,27 +64,26 @@ export function Calculadora() {
   const [custoHora, setCustoHora] = useState(25);
   const [reducao, setReducao] = useState(50);
 
-  const horasMes = colaboradores * horasDia * DIAS_UTEIS;
-  const recuperadas = horasMes * (reducao / 100);
-  const valorMes = recuperadas * custoHora;
+  const recuperadasMes = colaboradores * horasDia * DIAS_UTEIS * (reducao / 100);
+  const valorMes = recuperadasMes * custoHora;
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-6 rounded-2xl border border-[#FFFFFF]/[.08] bg-[#FFFFFF]/[.025] p-5 sm:p-6">
-        <CampoNumero rotulo="Quantidade de colaboradores" valor={colaboradores} onChange={setColaboradores} />
+        <CampoNumero rotulo="Número de colaboradores" valor={colaboradores} onChange={setColaboradores} />
         <CampoFaixa rotulo="Horas diárias por pessoa em tarefas repetitivas" valor={horasDia} onChange={setHorasDia} min={0.5} max={8} step={0.5} formato={horas} />
         <CampoNumero rotulo="Custo médio da hora de trabalho (R$)" valor={custoHora} onChange={setCustoHora} prefixo="R$" />
-        <CampoFaixa rotulo="Redução estimada dessas tarefas" valor={reducao} onChange={setReducao} min={10} max={90} step={5} formato={n => `${n}%`} />
+        <CampoFaixa rotulo="Potencial de redução dessas tarefas" valor={reducao} onChange={setReducao} min={10} max={90} step={5} formato={n => `${n}%`} />
       </div>
       <div className="flex flex-col gap-4" aria-live="polite">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Resultado rotulo="Horas mensais em tarefas repetitivas" valor={horas(horasMes)} />
-          <Resultado rotulo="Horas potencialmente recuperadas" valor={horas(recuperadas)} />
+          <Resultado rotulo="Horas potencialmente recuperadas por mês" valor={horas(recuperadasMes)} />
+          <Resultado rotulo="Horas potencialmente recuperadas por ano" valor={horas(recuperadasMes * 12)} />
         </div>
         <Resultado rotulo="Valor mensal da capacidade produtiva recuperada" valor={brl(valorMes)} destaque />
         <Resultado rotulo="Potencial anual" valor={brl(valorMes * 12)} />
         <p className="text-xs leading-relaxed text-[#78716C]">
-          Simulação hipotética considerando 22 dias úteis por mês. O valor representa capacidade produtiva recuperada, não necessariamente economia financeira efetiva. Não desconta custos de implantação e manutenção.
+          Simulação ilustrativa considerando 22 dias úteis por mês. Capacidade produtiva recuperada não significa necessariamente redução efetiva de despesas. Não considera custos de implantação e manutenção.
         </p>
       </div>
     </div>

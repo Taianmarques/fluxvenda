@@ -40,13 +40,16 @@ export function Secao({ id, children, className = "" }: { id?: string; children:
   );
 }
 
+export const classeBotao = (grande = false) =>
+  `group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#F97316] text-center font-bold text-[#1C0F07] shadow-[0_12px_40px_-12px_rgba(249,115,22,.7)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#FB923C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FB923C] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${grande ? "px-7 py-4 text-base sm:text-lg" : "px-6 py-3.5 text-[15px]"}`;
+
 export function Botao({ texto, href, grande = false, className = "" }: { texto: string; href: string; grande?: boolean; className?: string }) {
   const externo = href.startsWith("http");
   return (
     <a
       href={href}
       {...(externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#F97316] text-center font-bold text-[#1C0F07] shadow-[0_12px_40px_-12px_rgba(249,115,22,.7)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#FB923C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FB923C] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${grande ? "px-7 py-4 text-base sm:text-lg" : "px-6 py-3.5 text-[15px]"} ${className}`}
+      className={`${classeBotao(grande)} ${className}`}
     >
       {texto} <ArrowRight size={grande ? 20 : 18} aria-hidden className="flex-shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
     </a>
