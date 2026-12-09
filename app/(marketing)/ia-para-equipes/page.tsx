@@ -105,7 +105,7 @@ export default function IaParaEquipesPage() {
               </ul>
             </div>
           </div>
-          <FotoTopo src="/ia-para-equipes/foto.webp" alt="Taian Marques" width={760} height={1000} />
+          <FotoTopo src="/ia-para-equipes/foto-2.webp" alt="Taian Marques" width={760} height={1000} />
         </div>
       </header>
 
