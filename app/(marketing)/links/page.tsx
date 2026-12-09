@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { ArrowRight, GraduationCap, Lightbulb, MessageCircle, ScanSearch, Users, Workflow } from "lucide-react";
+import { ArrowRight, Bot, Briefcase, GraduationCap, MessageCircle, Rocket, Users, Workflow } from "lucide-react";
 
-// Link da bio do Instagram (/links): perfil pessoal + produtos + serviços, cada um levando para a
-// sua landing. Tudo editável nas constantes abaixo. Todo link sai com UTM de Instagram/bio, que as
-// landings repassam ao checkout. Visual escuro quente com destaque cobre/laranja: produtos com
-// borda e brilho laranja; serviços em cartões escuros discretos.
+// Link da bio do Instagram (/links): perfil pessoal, serviços principais, bloco de workshops e
+// treinamentos, e produtos — cada item levando para a sua landing. Tudo editável nas constantes
+// abaixo. Todo link sai com UTM de Instagram/bio. Visual escuro quente com destaque cobre/laranja.
+// href vazio = landing ainda não criada: o item aparece "Em breve" e não é clicável.
 
 const PERFIL = {
   nome: "Taian Marques",
@@ -15,21 +15,53 @@ const PERFIL = {
 
 const UTM = "utm_source=instagram&utm_medium=bio&utm_campaign=link-na-bio";
 
-// href vazio = landing ainda não criada: o cartão aparece com "Em breve" e não é clicável.
-// destaque = cartão com borda e brilho laranja (produtos).
-type Item = { titulo: string; descricao: string; href: string; Icone: typeof MessageCircle; selo?: string; destaque?: boolean };
+type Item = {
+  titulo: string;
+  descricao: string;
+  href: string;
+  Icone: typeof MessageCircle;
+  selo?: string;
+  cta?: string; // texto do botão (sem cta, só a seta)
+  destaque?: boolean; // borda e brilho cobre
+};
 
-const PRODUTOS: Item[] = [
-  { titulo: "Venda Escondida", descricao: "Recupere vendas esquecidas no WhatsApp, sem gastar mais com anúncios.", href: "/vendas-ia/dinheiro-parado", Icone: MessageCircle, selo: "Método R3", destaque: true },
-  { titulo: "FluxVenda", descricao: "CRM com agente de IA no WhatsApp: atende, agenda e vende por você.", href: "/produtos/crm", Icone: Workflow, selo: "Plataforma", destaque: true },
+// Cartões principais
+const PRINCIPAIS: Item[] = [
+  {
+    titulo: "Máquina de Vendas",
+    descricao: "Estruture uma operação comercial previsível e escalável, integrando aquisição de clientes, processos de vendas, CRM, automações e inteligência artificial.",
+    href: "", Icone: Rocket, destaque: true,
+  },
+  {
+    titulo: "Implantação de IA para Empresas",
+    descricao: "Implemente inteligência artificial nos setores da sua empresa para automatizar processos, reduzir custos operacionais, aumentar a produtividade e melhorar os resultados.",
+    href: "", Icone: Bot, destaque: true,
+  },
 ];
 
-const SERVICOS: Item[] = [
-  { titulo: "Diagnóstico comercial", descricao: "Um raio-x das suas vendas: onde estão as perdas e o que ajustar primeiro.", href: "", Icone: ScanSearch },
-  { titulo: "Estruturação de processos comerciais", descricao: "Funil, rotina e indicadores para a sua equipe vender com método.", href: "", Icone: Workflow },
-  { titulo: "Treinamento Claude para empresários", descricao: "Use o Claude no dia a dia do negócio para analisar, escrever e decidir mais rápido.", href: "", Icone: GraduationCap },
-  { titulo: "Treinamento de IA para equipes", descricao: "Sua equipe usando IA no atendimento, na prospecção e no pós-venda.", href: "", Icone: Users },
-  { titulo: "Consultoria estratégica para implementar IA no seu negócio", descricao: "Plano e acompanhamento para colocar a IA para trabalhar na sua empresa.", href: "", Icone: Lightbulb },
+// Bloco separado: workshops e treinamentos
+const WORKSHOPS = {
+  titulo: "Workshops e treinamentos",
+  descricao: "Aprenda na prática a aplicar inteligência artificial, estratégias comerciais e automações para aumentar vendas e produtividade.",
+  cta: "Ver treinamentos",
+  href: "",
+  itens: [
+    {
+      titulo: "IA para empresários",
+      descricao: "Aprenda a utilizar a inteligência artificial para tomar melhores decisões, reduzir custos, aumentar vendas e acelerar o crescimento do seu negócio.",
+      href: "", Icone: Briefcase, cta: "Conhecer o programa",
+    },
+    {
+      titulo: "IA para equipes",
+      descricao: "Capacite sua equipe para utilizar inteligência artificial no dia a dia, aumentar a produtividade, automatizar tarefas e melhorar os resultados da empresa.",
+      href: "", Icone: Users, cta: "Solicitar treinamento personalizado",
+    },
+  ] satisfies Item[],
+};
+
+const PRODUTOS: Item[] = [
+  { titulo: "Venda Escondida", descricao: "Recupere vendas esquecidas no WhatsApp, sem gastar mais com anúncios.", href: "/vendas-ia/dinheiro-parado", Icone: MessageCircle, selo: "Método R3" },
+  { titulo: "FluxVenda", descricao: "CRM com agente de IA no WhatsApp: atende, agenda e vende por você.", href: "/produtos/crm", Icone: Workflow, selo: "Plataforma" },
 ];
 
 export const metadata: Metadata = {
@@ -44,12 +76,29 @@ function comUtm(href: string) {
   return `${href}${href.includes("?") ? "&" : "?"}${UTM}`;
 }
 
+function EmBreve() {
+  return <span className="flex-shrink-0 rounded-full border border-[#FFFFFF]/10 bg-[#FFFFFF]/[.04] px-2.5 py-1 text-[11px] font-medium text-[#A8A29E]">Em breve</span>;
+}
+
+// Botão de texto (CTA) dentro do cartão
+function BotaoCta({ texto, ativo }: { texto: string; ativo: boolean }) {
+  return (
+    <span className="mt-3 flex flex-wrap items-center gap-2">
+      <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold ${ativo ? "border-[#F97316]/50 text-[#FB923C] group-hover:bg-[#F97316]/15" : "border-[#FFFFFF]/12 text-[#A8A29E]"}`}>
+        {texto} <ArrowRight size={14} aria-hidden />
+      </span>
+      {!ativo && <span className="text-[11px] font-medium text-[#78716C]">Em breve</span>}
+    </span>
+  );
+}
+
 function Cartao({ item }: { item: Item }) {
   const { Icone } = item;
   const d = item.destaque;
+  const ativo = Boolean(item.href);
   const conteudo = (
     <>
-      <span className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border ${d ? "border-[#F97316]/40 bg-[#F97316]/[.12]" : "border-[#FFFFFF]/10 bg-[#FFFFFF]/[.04]"} text-[#FB923C]`}>
+      <span className={`flex h-12 w-12 flex-shrink-0 items-center justify-center self-start rounded-xl border ${d ? "border-[#F97316]/40 bg-[#F97316]/[.12]" : "border-[#FFFFFF]/10 bg-[#FFFFFF]/[.04]"} text-[#FB923C]`}>
         <Icone size={20} aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
@@ -58,16 +107,16 @@ function Cartao({ item }: { item: Item }) {
             <span className="h-1.5 w-1.5 rounded-full bg-[#FB923C]" aria-hidden />{item.selo}
           </span>
         )}
-        <span className="block text-base font-bold leading-snug text-[#FAFAF9]">{item.titulo}</span>
+        <span className={`block font-bold leading-snug text-[#FAFAF9] ${d ? "text-[17px]" : "text-base"}`}>{item.titulo}</span>
         <span className="mt-1 block text-sm leading-snug text-[#A8A29E]">{item.descricao}</span>
+        {item.cta && <BotaoCta texto={item.cta} ativo={ativo} />}
+        {!item.cta && !ativo && <span className="mt-3 inline-block"><EmBreve /></span>}
       </span>
-      {item.href ? (
+      {!item.cta && (ativo ? (
         <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border transition-colors ${d ? "border-[#F97316]/50 text-[#FB923C] group-hover:bg-[#F97316]/15" : "border-[#FFFFFF]/15 text-[#D6D3D1] group-hover:border-[#F97316]/50 group-hover:text-[#FB923C]"}`}>
           <ArrowRight size={16} aria-hidden />
         </span>
-      ) : (
-        <span className="flex-shrink-0 rounded-full border border-[#FFFFFF]/10 bg-[#FFFFFF]/[.04] px-2.5 py-1 text-[11px] font-medium text-[#A8A29E]">Em breve</span>
-      )}
+      ) : null)}
     </>
   );
   const classe = `group flex items-center gap-4 rounded-2xl border p-4 ${d
@@ -75,7 +124,7 @@ function Cartao({ item }: { item: Item }) {
     : "border-[#FFFFFF]/[.08] bg-[#FFFFFF]/[.025]"}`;
   return (
     <li>
-      {item.href ? (
+      {ativo ? (
         <a
           href={comUtm(item.href)}
           className={`${classe} transition-[transform,border-color,box-shadow] hover:-translate-y-0.5 hover:border-[#F97316]/60 hover:shadow-[0_0_50px_-10px_rgba(249,115,22,.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB923C] motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
@@ -89,14 +138,8 @@ function Cartao({ item }: { item: Item }) {
   );
 }
 
-function Secao({ id, titulo, itens }: { id: string; titulo: string; itens: Item[] }) {
-  if (itens.length === 0) return null;
-  return (
-    <section aria-labelledby={id} className="mt-8">
-      <h2 id={id} className="px-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#78716C]">{titulo}</h2>
-      <ul className="mt-3 space-y-3">{itens.map(i => <Cartao key={i.titulo} item={i} />)}</ul>
-    </section>
-  );
+function TituloSecao({ id, children }: { id: string; children: React.ReactNode }) {
+  return <h2 id={id} className="px-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#78716C]">{children}</h2>;
 }
 
 export default function LinksPage() {
@@ -124,8 +167,40 @@ export default function LinksPage() {
           <p className="mx-auto mt-3 max-w-xs text-[15px] leading-relaxed text-[#A8A29E]">{PERFIL.bio}</p>
         </header>
 
-        <Secao id="sec-produtos" titulo="Produtos" itens={PRODUTOS} />
-        <Secao id="sec-servicos" titulo="Serviços" itens={SERVICOS} />
+        {/* Serviços principais */}
+        <section aria-label="Serviços principais" className="mt-8">
+          <ul className="space-y-3">{PRINCIPAIS.map(i => <Cartao key={i.titulo} item={i} />)}</ul>
+        </section>
+
+        {/* Workshops e treinamentos */}
+        <section aria-labelledby="sec-workshops" className="mt-10 rounded-3xl border border-[#FFFFFF]/[.08] bg-[#FFFFFF]/[.02] p-4">
+          <div className="flex items-start gap-3 px-1 pt-1">
+            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-[#F97316]/40 bg-[#F97316]/[.12] text-[#FB923C]">
+              <GraduationCap size={19} aria-hidden />
+            </span>
+            <div className="min-w-0">
+              <h2 id="sec-workshops" className="text-lg font-bold leading-snug text-[#FAFAF9]">{WORKSHOPS.titulo}</h2>
+              <p className="mt-1 text-sm leading-snug text-[#A8A29E]">{WORKSHOPS.descricao}</p>
+              {WORKSHOPS.href ? (
+                <a href={comUtm(WORKSHOPS.href)} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#F97316] px-4 py-2 text-sm font-semibold text-[#1C0F07] hover:bg-[#FB923C]">
+                  {WORKSHOPS.cta} <ArrowRight size={15} aria-hidden />
+                </a>
+              ) : (
+                <span className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F97316]/25 px-4 py-2 text-sm font-semibold text-[#FED7AA]">{WORKSHOPS.cta} <ArrowRight size={15} aria-hidden /></span>
+                  <span className="text-[11px] font-medium text-[#78716C]">Em breve</span>
+                </span>
+              )}
+            </div>
+          </div>
+          <ul className="mt-4 space-y-3">{WORKSHOPS.itens.map(i => <Cartao key={i.titulo} item={i} />)}</ul>
+        </section>
+
+        {/* Produtos */}
+        <section aria-labelledby="sec-produtos" className="mt-10">
+          <TituloSecao id="sec-produtos">Produtos</TituloSecao>
+          <ul className="mt-3 space-y-3">{PRODUTOS.map(i => <Cartao key={i.titulo} item={i} />)}</ul>
+        </section>
 
         <footer className="mt-12 text-center text-xs text-[#57534E]">© {new Date().getFullYear()} {PERFIL.nome}</footer>
       </div>
