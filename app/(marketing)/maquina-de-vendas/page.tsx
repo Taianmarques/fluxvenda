@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import {
-  BarChart3, Bot, Briefcase, Building2, Car, ChartLine, Check, ClipboardList, Factory, Filter, Handshake, Megaphone, Package,
-  Repeat, RotateCcw, Search, ShoppingBag, Sofa, Sparkles, Stethoscope, Store, Target, Truck, UserCheck, Users, Workflow, Wrench, X,
+  BarChart3, Bot, Briefcase, Building2, Car, ChartLine, Check, ClipboardList, Factory, Filter, Handshake, Megaphone,
+  Repeat, RotateCcw, Search, ShoppingBag, Sofa, Sparkles, Stethoscope, Target, Truck, UserCheck, Users, Workflow, Wrench, X,
 } from "lucide-react";
 import { fontesVendaEscondida } from "@/app/fontes-venda-escondida";
 import {
@@ -94,12 +94,6 @@ const SEGMENTOS = [
   { Icone: Truck, nome: "Distribuidoras" },
   { Icone: Wrench, nome: "Prestadores de serviços" },
   { Icone: Briefcase, nome: "Empresas B2B" },
-];
-
-const CASES = [
-  { empresa: "SF Madeiras", area: "Estruturação comercial e Inside Sales", resultado: "55 pedidos em 14 dias", texto: "Estruturação de processos de atendimento, qualificação, CRM e aquisição de oportunidades.", Icone: Package },
-  { empresa: "Monask Design", area: "Marketing e aquisição comercial", resultado: "R$ 16 mil em vendas", texto: "Com investimento informado de R$ 299 em anúncios.", Icone: Store },
-  { empresa: "Série A Veículos", area: "Estruturação de vendas", resultado: "", texto: "Desenvolvimento de processos comerciais, campanhas, treinamento de vendedores e atendimento com inteligência artificial.", Icone: Car },
 ];
 
 export default function MaquinaDeVendasPage() {
@@ -284,29 +278,6 @@ export default function MaquinaDeVendasPage() {
           ))}
         </ul>
         <p className="mx-auto mt-8 max-w-2xl text-center text-[17px] leading-relaxed text-[#D6D3D1]">Especialmente empresas que já possuem uma operação comercial ativa, investem na aquisição de clientes e desejam profissionalizar suas vendas.</p>
-      </Secao>
-
-      {/* 10 — Cases */}
-      <Secao>
-        <div className="mx-auto max-w-3xl text-center">
-          <Etiqueta>Cases e resultados</Etiqueta>
-          <Titulo className="mt-4">Estratégias construídas na prática, <Laranja>dentro de empresas reais.</Laranja></Titulo>
-        </div>
-        <ul className="mt-12 grid gap-4 md:grid-cols-3">
-          {CASES.map(({ empresa, area, resultado, texto, Icone }) => (
-            <li key={empresa} className={`${cartao} flex flex-col p-6`}>
-              <div className="flex items-center gap-3">
-                <span className={iconeCaixa}><Icone size={20} aria-hidden /></span>
-                <div className="min-w-0">
-                  <h3 className="text-lg font-bold text-[#FAFAF9]">{empresa}</h3>
-                  <p className="text-sm text-[#A8A29E]">{area}</p>
-                </div>
-              </div>
-              {resultado && <p className={`${tituloFonte} mt-5 text-3xl text-[#FB923C]`}>{resultado}</p>}
-              <p className="mt-3 text-[15px] leading-relaxed text-[#D6D3D1]">{texto}</p>
-            </li>
-          ))}
-        </ul>
       </Secao>
 
       {/* 11 — Sobre o especialista */}
