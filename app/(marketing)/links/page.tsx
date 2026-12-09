@@ -30,7 +30,7 @@ const PRINCIPAIS: Item[] = [
   {
     titulo: "Máquina de Vendas",
     descricao: "Estruture uma operação comercial previsível e escalável, integrando aquisição de clientes, processos de vendas, CRM, automações e inteligência artificial.",
-    href: "", Icone: Rocket, destaque: true,
+    href: "/maquina-de-vendas", Icone: Rocket, destaque: true,
   },
   {
     titulo: "Implantação de IA para Empresas",

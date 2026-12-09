@@ -13,6 +13,7 @@ const PUBLIC_ROUTES: RegExp[] = [
   /^\/links\/?$/,                  // link da bio do Instagram
   /^\/ia-para-empresarios\/?$/,    // landing do programa IA para Empresários
   /^\/ia-para-equipes\/?$/,        // landing do treinamento IA para Equipes
+  /^\/maquina-de-vendas\/?$/,      // landing da Máquina de Vendas (estruturação comercial)
   /^\/sign-in(\/.*)?$/,
   /^\/sign-up(\/.*)?$/,
   /^\/esqueci-senha(\/.*)?$/,
