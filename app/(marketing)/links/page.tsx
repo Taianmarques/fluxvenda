@@ -51,7 +51,7 @@ const WORKSHOPS = {
     {
       titulo: "IA para equipes",
       descricao: "Capacite sua equipe para utilizar inteligência artificial no dia a dia, aumentar a produtividade, automatizar tarefas e melhorar os resultados da empresa.",
-      href: "", Icone: Users, cta: "Solicitar treinamento personalizado",
+      href: "/ia-para-equipes", Icone: Users, cta: "Solicitar treinamento personalizado",
     },
   ] satisfies Item[],
 };
