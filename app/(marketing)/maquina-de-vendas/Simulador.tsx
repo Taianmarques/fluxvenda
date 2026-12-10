@@ -54,7 +54,7 @@ function CampoTaxa({ rotulo, valor, onChange }: { rotulo: string; valor: number;
 
 export function Simulador() {
   const [oportunidades, setOportunidades] = useState(500);
-  const [ticket, setTicket] = useState(1500);
+  const [ticket, setTicket] = useState(10000); // ICP: faturamento acima de R$ 500 mil/mês
   const [atual, setAtual] = useState(10);
   const [desejada, setDesejada] = useState(15);
 
