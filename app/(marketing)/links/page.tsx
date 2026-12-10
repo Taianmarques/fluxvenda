@@ -9,7 +9,7 @@ import { linkWhatsapp } from "../_marca-taian/ui";
 
 const PERFIL = {
   nome: "Taian Marques",
-  bio: "Vendas, inteligência artificial e WhatsApp para empresas que querem vender mais.",
+  bio: "Ajudo empresas a vender mais, reduzir custos e aumentar a lucratividade com estratégia comercial, processos e inteligência artificial.",
   foto: "/links/avatar.webp",
   instagram: "", // ex.: "taianmarques" (sem @) — vazio não mostra
 };
