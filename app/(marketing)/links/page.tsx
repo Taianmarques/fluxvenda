@@ -44,7 +44,7 @@ const WORKSHOPS = {
   titulo: "Workshops e treinamentos",
   itens: [
     {
-      titulo: "IA para empresários",
+      titulo: "IA para empresários e gestores",
       href: "/ia-para-empresarios", Icone: Briefcase, cta: "Conhecer o programa",
     },
     {

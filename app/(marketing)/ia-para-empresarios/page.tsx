@@ -12,15 +12,15 @@ import { fontesVendaEscondida } from "@/app/fontes-venda-escondida";
 // mensagem pronta (para saber que o contato veio desta página). Vazio = o botão da oferta aparece
 // com "Inscrições em breve" e os demais levam até a oferta.
 const WHATSAPP = "5584986374049";
-const MENSAGEM_WHATSAPP = "Olá, Taian! Vi a página do programa IA para Empresários e quero saber mais.";
+const MENSAGEM_WHATSAPP = "Olá, Taian! Vi a página do programa IA para Empresários e Gestores e quero saber mais.";
 const INSCRICAO_HREF = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}`;
 const PRECO = "R$ 1.497,00";
 
 export const metadata: Metadata = {
-  title: "IA para Empresários · Taian Marques",
+  title: "IA para Empresários e Gestores · Taian Marques",
   description: "Aprenda a utilizar IA para aumentar vendas, reduzir custos, automatizar processos e tomar melhores decisões empresariais.",
   openGraph: {
-    title: "IA para Empresários",
+    title: "IA para Empresários e Gestores",
     description: "Aprenda a usar a inteligência artificial como vantagem competitiva para sua empresa.",
     images: [{ url: "/ia-para-empresarios/foto.webp", width: 760, height: 1000, alt: "Taian Marques" }],
   },
@@ -127,7 +127,7 @@ export default function IaParaEmpresariosPage() {
         <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 md:pb-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:gap-6">
           <div className="text-center lg:text-left">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/40 bg-[#F97316]/[.08] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#FB923C]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FB923C]" aria-hidden /> IA para Empresários
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FB923C]" aria-hidden /> IA para Empresários e Gestores
             </span>
             <h1 className={`${tituloFonte} mt-5 text-balance text-[2.1rem] leading-[1.06] sm:text-5xl lg:text-[3.4rem]`}>
               Aprenda a usar a inteligência artificial como <Laranja>vantagem competitiva</Laranja> para sua empresa.
@@ -298,7 +298,7 @@ export default function IaParaEmpresariosPage() {
         <div className="mx-auto max-w-xl overflow-hidden rounded-3xl border border-[#F97316]/40 bg-[linear-gradient(180deg,rgba(124,45,18,.4),rgba(28,16,10,.7))] shadow-[0_0_70px_-20px_rgba(249,115,22,.55)]">
           <div className="p-6 text-center sm:p-9">
             <Etiqueta>Programa de implementação</Etiqueta>
-            <h2 className={`${tituloFonte} mt-3 text-3xl text-[#FAFAF9] sm:text-4xl`}>IA para Empresários</h2>
+            <h2 className={`${tituloFonte} mt-3 text-3xl text-[#FAFAF9] sm:text-4xl`}>IA para Empresários e Gestores</h2>
             <p className="mt-2 text-[17px] text-[#D6D3D1]">Da estratégia à aplicação prática no seu negócio.</p>
             <ul className="mx-auto mt-7 max-w-sm space-y-3 text-left">
               {OFERTA_ITENS.map(t => (
