@@ -17,7 +17,7 @@ const UTM = "utm_source=instagram&utm_medium=bio&utm_campaign=link-na-bio";
 
 type Item = {
   titulo: string;
-  descricao: string;
+  descricao?: string; // vazio = cartão só com título
   href: string;
   Icone: typeof MessageCircle;
   selo?: string;
@@ -45,12 +45,10 @@ const WORKSHOPS = {
   itens: [
     {
       titulo: "IA para empresários",
-      descricao: "Aprenda a utilizar a inteligência artificial para tomar melhores decisões, reduzir custos, aumentar vendas e acelerar o crescimento do seu negócio.",
       href: "/ia-para-empresarios", Icone: Briefcase, cta: "Conhecer o programa",
     },
     {
       titulo: "IA para equipes",
-      descricao: "Capacite sua equipe para utilizar inteligência artificial no dia a dia, aumentar a produtividade, automatizar tarefas e melhorar os resultados da empresa.",
       href: "/ia-para-equipes", Icone: Users, cta: "Solicitar treinamento personalizado",
     },
   ] satisfies Item[],
@@ -105,7 +103,7 @@ function Cartao({ item }: { item: Item }) {
           </span>
         )}
         <span className={`block font-bold leading-snug text-[#FAFAF9] ${d ? "text-[17px]" : "text-base"}`}>{item.titulo}</span>
-        <span className="mt-1 block text-sm leading-snug text-[#A8A29E]">{item.descricao}</span>
+        {item.descricao && <span className="mt-1 block text-sm leading-snug text-[#A8A29E]">{item.descricao}</span>}
         {item.cta && <BotaoCta texto={item.cta} ativo={ativo} />}
         {!item.cta && !ativo && <span className="mt-3 inline-block"><EmBreve /></span>}
       </span>
