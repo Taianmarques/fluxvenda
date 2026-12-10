@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, Bot, Briefcase, ClipboardCheck, GraduationCap, MessageCircle, Rocket, Users, Workflow } from "lucide-react";
+import { ArrowRight, Bot, Briefcase, ClipboardCheck, GraduationCap, Handshake, MessageCircle, Rocket, Users, Workflow } from "lucide-react";
 import { linkWhatsapp } from "../_marca-taian/ui";
 
 // Link da bio do Instagram (/links): perfil pessoal, serviços principais, bloco de workshops e
@@ -57,6 +57,12 @@ const WORKSHOPS = {
     {
       titulo: "IA para equipes",
       href: "/ia-para-equipes", Icone: Users, cta: "Solicitar treinamento personalizado",
+    },
+    {
+      titulo: "Treinamento de Vendas",
+      descricao: "Desenvolva uma equipe comercial de alta performance, preparada para negociar, contornar objeções, aumentar a conversão e vender mais.",
+      href: linkWhatsapp("Olá, Taian! Vi seu link na bio e quero saber mais sobre o Treinamento de Vendas para minha equipe."),
+      Icone: Handshake,
     },
   ] satisfies Item[],
 };
