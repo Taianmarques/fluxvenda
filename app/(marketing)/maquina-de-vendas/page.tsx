@@ -1,9 +1,9 @@
 import type { Metadata, } from "next";
 import type { ReactNode } from "react";
 import {
-  ArrowRight, BarChart3, Bot, Briefcase, Building2, CalendarCheck, Car, ChartLine, Check, ChevronDown, ClipboardList, Compass,
-  Cpu, Factory, Filter, Gauge, GraduationCap, Handshake, Megaphone, MessagesSquare, Plug, Repeat, RotateCcw, Rocket,
-  Search, Settings2, ShoppingBag, Sofa, Sparkles, Stethoscope, Target, ThumbsUp, Truck, UserCheck, Users, Workflow, Wrench, X,
+  ArrowRight, BarChart3, Bot, CalendarCheck, ChartLine, Check, ChevronDown, ClipboardList, Compass, Cpu, Filter, Gauge,
+  GraduationCap, Handshake, Megaphone, MessagesSquare, Plug, Repeat, RotateCcw, Rocket, Search, Settings2, Sparkles, Target,
+  ThumbsUp, UserCheck, Users, Workflow, X,
 } from "lucide-react";
 import { fontesVendaEscondida } from "@/app/fontes-venda-escondida";
 import {
@@ -102,18 +102,6 @@ const NOVA_REALIDADE: [string, string][] = [
   ["Foco exclusivo em faturamento", "Foco em vendas, margem e recorrência"],
   ["Empresário sobrecarregado", "Operação mais estruturada e autônoma"],
   ["Crescimento desorganizado", "Crescimento planejado"],
-];
-
-const SEGMENTOS = [
-  { Icone: Car, nome: "Lojas de veículos" },
-  { Icone: Sofa, nome: "Móveis planejados" },
-  { Icone: Building2, nome: "Imobiliárias" },
-  { Icone: Factory, nome: "Indústrias" },
-  { Icone: Truck, nome: "Distribuidoras" },
-  { Icone: ShoppingBag, nome: "Varejo" },
-  { Icone: Stethoscope, nome: "Clínicas" },
-  { Icone: Wrench, nome: "Prestadores de serviços" },
-  { Icone: Briefcase, nome: "Empresas B2B" },
 ];
 
 const ANALISE = [
@@ -423,14 +411,7 @@ export default function MaquinaDeVendasPage() {
           <Etiqueta>Para quem é a Máquina de Vendas?</Etiqueta>
           <Titulo className="mt-4">Para empresários que querem profissionalizar sua operação comercial e construir uma <Laranja>estrutura preparada para crescer.</Laranja></Titulo>
         </div>
-        <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-3">
-          {SEGMENTOS.map(({ Icone, nome }) => (
-            <li key={nome} className="inline-flex items-center gap-2 rounded-full border border-[#FFFFFF]/10 bg-[#FFFFFF]/[.04] px-4 py-2.5 text-[15px] font-medium text-[#FAFAF9]">
-              <Icone size={17} aria-hidden className="text-[#FB923C]" />{nome}
-            </li>
-          ))}
-        </ul>
-        <p className="mx-auto mt-8 max-w-2xl text-center text-[17px] leading-relaxed text-[#D6D3D1]">É especialmente indicada para empresas que já possuem uma operação comercial ativa, equipe de vendas, capacidade de investimento e desejo de acelerar seus resultados.</p>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-[17px] leading-relaxed text-[#D6D3D1]">É especialmente indicada para empresas que já possuem uma operação comercial ativa, equipe de vendas, capacidade de investimento e desejo de acelerar seus resultados.</p>
       </Secao>
 
       {/* 14 — Especialista */}
