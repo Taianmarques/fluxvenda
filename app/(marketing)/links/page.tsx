@@ -30,7 +30,7 @@ type Item = {
 const PRINCIPAIS: Item[] = [
   {
     titulo: "Diagnóstico comercial",
-    descricao: "Analisamos sua operação comercial para identificar oportunidades de melhoria na aquisição de clientes, atendimento, conversão, processos e recorrência.",
+    descricao: "Descubra onde sua empresa está perdendo dinheiro, quais oportunidades não estão sendo aproveitadas e o que fazer nos próximos 90 dias para melhorar seus resultados.",
     href: linkWhatsapp("Olá, Taian! Vi seu link na bio e quero solicitar um diagnóstico comercial da minha empresa."),
     Icone: ClipboardCheck, destaque: true, cta: "Solicitar diagnóstico",
   },
