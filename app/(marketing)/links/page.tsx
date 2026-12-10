@@ -36,7 +36,7 @@ const PRINCIPAIS: Item[] = [
   },
   {
     titulo: "Máquina de Vendas",
-    descricao: "Estruture uma operação comercial previsível e escalável, integrando aquisição de clientes, processos de vendas, CRM, automações e inteligência artificial.",
+    descricao: "Assumimos a missão de estruturar e acelerar o crescimento comercial da sua empresa, atuando diretamente na operação, da aquisição de clientes ao fechamento e à recorrência.",
     href: "/maquina-de-vendas", Icone: Rocket, destaque: true,
   },
   {
