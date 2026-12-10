@@ -53,8 +53,8 @@ function CampoTaxa({ rotulo, valor, onChange }: { rotulo: string; valor: number;
 }
 
 export function Simulador() {
-  const [oportunidades, setOportunidades] = useState(150);
-  const [ticket, setTicket] = useState(5000);
+  const [oportunidades, setOportunidades] = useState(500);
+  const [ticket, setTicket] = useState(1500);
   const [atual, setAtual] = useState(10);
   const [desejada, setDesejada] = useState(15);
 
@@ -65,25 +65,29 @@ export function Simulador() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-6 rounded-2xl border border-[#FFFFFF]/[.08] bg-[#FFFFFF]/[.025] p-5 sm:p-6">
-        <CampoNumero rotulo="Oportunidades recebidas por mês" valor={oportunidades} onChange={setOportunidades} />
-        <CampoNumero rotulo="Ticket médio (R$)" valor={ticket} onChange={setTicket} prefixo="R$" />
+        <CampoNumero rotulo="Oportunidades comerciais por mês" valor={oportunidades} onChange={setOportunidades} />
+        <CampoNumero rotulo="Ticket médio de vendas (R$)" valor={ticket} onChange={setTicket} prefixo="R$" />
         <CampoTaxa rotulo="Taxa de conversão atual" valor={atual} onChange={setAtual} />
         <CampoTaxa rotulo="Taxa de conversão desejada" valor={desejada} onChange={setDesejada} />
       </div>
       <div className="flex flex-col gap-4" aria-live="polite">
         <div className="rounded-2xl border border-[#FFFFFF]/[.08] bg-[#FFFFFF]/[.025] p-5">
-          <p className="text-sm text-[#A8A29E]">Faturamento mensal estimado atual</p>
+          <p className="text-sm text-[#A8A29E]">Faturamento mensal atual estimado</p>
           <p className="mt-1 break-words text-2xl font-extrabold text-[#FAFAF9] sm:text-3xl">{brl(fatAtual)}</p>
         </div>
         <div className="rounded-2xl border border-[#FFFFFF]/[.08] bg-[#FFFFFF]/[.025] p-5">
-          <p className="text-sm text-[#A8A29E]">Faturamento mensal projetado</p>
+          <p className="text-sm text-[#A8A29E]">Faturamento mensal com a conversão desejada</p>
           <p className="mt-1 break-words text-2xl font-extrabold text-[#FAFAF9] sm:text-3xl">{brl(fatProjetado)}</p>
         </div>
         <div className="rounded-2xl border border-[#F97316]/40 bg-[linear-gradient(180deg,rgba(124,45,18,.35),rgba(28,16,10,.6))] p-5 shadow-[0_0_40px_-16px_rgba(249,115,22,.5)]">
           <p className="text-sm font-semibold text-[#FB923C]">Diferença de faturamento mensal</p>
           <p className="mt-1 break-words text-3xl font-extrabold text-[#FAFAF9] sm:text-4xl">{brl(diferenca)}</p>
         </div>
-        <p className="text-xs leading-relaxed text-[#78716C]">Simulação hipotética de faturamento bruto. Não representa garantia de resultado e não considera custos adicionais.</p>
+        <div className="rounded-2xl border border-[#FFFFFF]/[.08] bg-[#FFFFFF]/[.025] p-5">
+          <p className="text-sm text-[#A8A29E]">Diferença acumulada em 12 meses</p>
+          <p className="mt-1 break-words text-2xl font-extrabold text-[#FAFAF9] sm:text-3xl">{brl(diferenca * 12)}</p>
+        </div>
+        <p className="text-xs leading-relaxed text-[#78716C]">Simulação hipotética de faturamento bruto, mantendo o volume de oportunidades e ticket médio. Não considera custos adicionais nem representa garantia de resultado.</p>
       </div>
     </div>
   );
