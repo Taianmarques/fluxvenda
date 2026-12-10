@@ -35,8 +35,8 @@ const PRINCIPAIS: Item[] = [
     Icone: ClipboardCheck, destaque: true, cta: "Solicitar diagnóstico",
   },
   {
-    titulo: "Máquina de Vendas",
-    descricao: "Assumimos a missão de estruturar e acelerar o crescimento comercial da sua empresa, atuando diretamente na operação, da aquisição de clientes ao fechamento e à recorrência.",
+    titulo: "Me tenha na sua operação comercial",
+    descricao: "Atuo diretamente na sua empresa, estruturando estratégias de aquisição de clientes, processos, equipes, tecnologia e inteligência artificial para aumentar vendas, margem e recorrência.",
     href: "/maquina-de-vendas", Icone: Rocket, destaque: true,
   },
   {
