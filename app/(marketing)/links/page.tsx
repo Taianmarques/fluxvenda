@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowRight, Bot, Briefcase, GraduationCap, MessageCircle, Rocket, Users, Workflow } from "lucide-react";
+import { ArrowRight, Bot, Briefcase, ClipboardCheck, GraduationCap, MessageCircle, Rocket, Users, Workflow } from "lucide-react";
+import { linkWhatsapp } from "../_marca-taian/ui";
 
 // Link da bio do Instagram (/links): perfil pessoal, serviços principais, bloco de workshops e
 // treinamentos, e produtos — cada item levando para a sua landing. Tudo editável nas constantes
@@ -27,6 +28,12 @@ type Item = {
 
 // Cartões principais
 const PRINCIPAIS: Item[] = [
+  {
+    titulo: "Diagnóstico comercial",
+    descricao: "Analisamos sua operação comercial para identificar oportunidades de melhoria na aquisição de clientes, atendimento, conversão, processos e recorrência.",
+    href: linkWhatsapp("Olá, Taian! Vi seu link na bio e quero solicitar um diagnóstico comercial da minha empresa."),
+    Icone: ClipboardCheck, destaque: true, cta: "Solicitar diagnóstico",
+  },
   {
     titulo: "Máquina de Vendas",
     descricao: "Estruture uma operação comercial previsível e escalável, integrando aquisição de clientes, processos de vendas, CRM, automações e inteligência artificial.",
@@ -68,6 +75,7 @@ export const metadata: Metadata = {
 export const viewport = { themeColor: "#0C0907", colorScheme: "dark" as const };
 
 function comUtm(href: string) {
+  if (href.startsWith("http")) return href; // link externo (WhatsApp) vai sem UTM
   return `${href}${href.includes("?") ? "&" : "?"}${UTM}`;
 }
 
@@ -122,6 +130,7 @@ function Cartao({ item }: { item: Item }) {
       {ativo ? (
         <a
           href={comUtm(item.href)}
+          {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className={`${classe} transition-[transform,border-color,box-shadow] hover:-translate-y-0.5 hover:border-[#F97316]/60 hover:shadow-[0_0_50px_-10px_rgba(249,115,22,.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FB923C] motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
         >
           {conteudo}
