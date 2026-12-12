@@ -42,6 +42,8 @@ function isIgContact(n: string): boolean {
 
 const NIVEIS_MANUAIS = ["A", "B", "C", "INATIVO", "PERDIDO"] as const;
 
+type CanalExport = "todos" | "whatsapp" | "instagram";
+
 // Par de selects reaproveitado no "Novo contato" e no "Importar CSV" — vincula vendedor e/ou
 // nível da carteira já na criação, no lugar do gestor ter que aplicar depois via etiqueta
 // genérica como workaround.
@@ -106,6 +108,7 @@ export function ContatosClient({ agentId, contatos, etiquetas }: { agentId: stri
   const [importAtendenteId, setImportAtendenteId] = useState("");
   const [importNivel, setImportNivel] = useState<"" | "A" | "B" | "C" | "INATIVO" | "PERDIDO">("");
   const [showImportCsv, setShowImportCsv] = useState(false);
+  const [showExportar, setShowExportar] = useState(false);
 
   // Filtros — "" = todos; vendedor usa "__none__" pra "sem atendente"
   const [showFiltros, setShowFiltros] = useState(false);
@@ -336,10 +339,14 @@ export function ContatosClient({ agentId, contatos, etiquetas }: { agentId: stri
     }
   }
 
-  function exportarCsv() {
+  // Exportação por canal: "todos", só WhatsApp (número) ou só Instagram (ig_…). Sempre sobre a
+  // lista já filtrada na tela.
+  function exportarCsv(canal: CanalExport) {
+    const lista = filtrados.filter(c => canal === "todos" || (canal === "instagram") === isIgContact(c.contactNumber));
+    if (lista.length === 0) return;
     const linhas = [
-      "nome;numero;status;etiquetas;atendente;total_ganho;ultima_interacao",
-      ...filtrados.map(c => [
+      `nome;${canal === "instagram" ? "instagram" : "numero"};status;etiquetas;atendente;total_ganho;ultima_interacao`,
+      ...lista.map(c => [
         (c.contactName ?? "").replace(/;/g, ","),
         c.contactNumber,
         (c.leadStatusName ?? "").replace(/;/g, ","),
@@ -353,10 +360,14 @@ export function ContatosClient({ agentId, contatos, etiquetas }: { agentId: stri
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "contatos.csv";
+    a.download = canal === "todos" ? "contatos.csv" : `contatos-${canal}.csv`;
     a.click();
     URL.revokeObjectURL(url);
+    setShowExportar(false);
   }
+
+  const totalInstagram = filtrados.filter(c => isIgContact(c.contactNumber)).length;
+  const totalWhatsapp = filtrados.length - totalInstagram;
 
   return (
     <div className="h-full overflow-y-auto bg-gray-950 p-4 md:p-6">
@@ -399,8 +410,9 @@ export function ContatosClient({ agentId, contatos, etiquetas }: { agentId: stri
               <Upload size={14} /> {importando ? "Importando..." : "Importar CSV"}
             </button>
             <button
-              onClick={exportarCsv}
+              onClick={() => setShowExportar(s => !s)}
               disabled={filtrados.length === 0}
+              aria-expanded={showExportar}
               className="flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 border border-blue-800/50 hover:border-blue-600/50 disabled:opacity-50 rounded-xl px-4 py-2 transition-colors"
             >
               <Download size={14} /> Exportar CSV
@@ -499,6 +511,32 @@ export function ContatosClient({ agentId, contatos, etiquetas }: { agentId: stri
                 {criando ? "Adicionando..." : "Adicionar"}
               </button>
               <button onClick={() => setShowNovo(false)} className="text-xs text-gray-400 hover:text-gray-200 px-2">Cancelar</button>
+            </div>
+          </div>
+        )}
+
+        {showExportar && (
+          <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 space-y-3">
+            <div>
+              <p className="font-semibold text-sm">Exportar CSV</p>
+              <p className="text-xs text-gray-500">Escolha o canal. A exportação respeita a busca e os filtros aplicados na lista.</p>
+            </div>
+            <div className="flex gap-2 flex-wrap">
+              {([
+                { canal: "todos", rotulo: "Todos", total: filtrados.length, Icone: Download },
+                { canal: "whatsapp", rotulo: "Só WhatsApp", total: totalWhatsapp, Icone: MessageCircle },
+                { canal: "instagram", rotulo: "Só Instagram", total: totalInstagram, Icone: Instagram },
+              ] as const).map(({ canal, rotulo, total, Icone }) => (
+                <button
+                  key={canal}
+                  onClick={() => exportarCsv(canal)}
+                  disabled={total === 0}
+                  className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white disabled:opacity-40 disabled:hover:bg-blue-600 rounded-lg px-3 py-1.5 text-xs font-medium"
+                >
+                  <Icone size={13} /> {rotulo} <span className="opacity-75">({total})</span>
+                </button>
+              ))}
+              <button onClick={() => setShowExportar(false)} className="text-xs text-gray-400 hover:text-gray-200 px-2">Cancelar</button>
             </div>
           </div>
         )}
